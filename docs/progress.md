@@ -1,5 +1,13 @@
 # 本機進度
 
+## G04.2　回答品質離線評分
+
+**2027-01-01 UTC 完成。** [評分方法、逐題變化與重現命令](g04-scoring.md)。沿用 G04 的 48 筆真實輸出，三配置各 16 題。現有評分器下 W4 12/16、W8 13/16、Mixed-16 11/16。格式錯誤依序 1、1、2 筆，輸出截斷 2、0、3 筆，無輸入截斷。
+
+- EleutherAI lm-evaluation-harness 固定在 `65a25f43a712bceced763bcb2a1e31e16936253f`（MIT）。[下載腳本](../scripts/setup_lm_eval.sh) 已驗證新下載、重跑及拒絕覆寫本機變更。
+- GSM8K 和 BBH zeroshot 的 strict-match 與既有提示不相容，三配置皆 0/16。flexible-extract 依序為 11、10、9 題答對。8 次得分翻轉都來自 Logic 推理文字。建議保留現有評分為主。這批開發題不代表官方 benchmark。
+- 本機 `local/g04-scoring/` 保存 report.json 和 tests.log。上游函式逐筆核對 96/96 一致，完整 CPU pytest **125 passed**。題單及輸出雜湊未變。未啟動 GPU、重新推論、使用獨立驗證集、依延遲排名或選正式配置。止於 G04.2，未進入 G05。
+
 ## G04.1　官方 TAQ 原始碼與 CPU 核對
 
 **2027-01-01 UTC 完成。G04 單卡生成及逐層驗收仍有效。** 詳見[官方 TAQ 實作比較](taq-comparison.md)。保留 G01～G04 的程式、演算法和產物，四份 manifest 共 42 項均通過。只用 CPU，0 GPU 卡時，無新推論、無付費 API、未 commit 或 push。

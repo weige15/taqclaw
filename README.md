@@ -142,3 +142,14 @@ CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 local/inference/bin/python -m taqclaw.in
 ```
 
 輸出在 `runs/<run_id>/`。每題更新 `outputs.jsonl`，結束時查看 `summary.json` 的 `verified`、`missing_or_invalid` 和 `passed`。模型釋放後若仍有 CUDA 配置，程序會先退出，未滿 48 筆時退出碼為 1。確認 `attempts.jsonl` 無錯誤、GPU 已釋放後，重用上方命令續跑。程式會核對設定、逐層證據和逐題雜湊，只補缺失或無效紀錄。程式、套件、硬體或輸入改變會建立新的 run ID。
+
+## G04.2 回答品質評分（CPU）
+
+已有 G04 的 48 筆結果時，直接在專案根目錄重算，無需載入模型或安裝 lm-eval。以下命令只讀固定的開發題單與推論輸出，檔案缺失或 SHA-256 不符時會停止。
+
+```bash
+mkdir -p local/g04-scoring
+python -m taqclaw.g04_scoring > local/g04-scoring/report.json
+```
+
+每配置固定 16 題。JSON 列出現有評分、strict-match 及 flexible-extract 的 Math、Logic、Macro、各題判定和截斷題號。用 `scripts/setup_lm_eval.sh` 可另行下載固定版本的 EleutherAI 原始碼供查閱。詳見[逐題結果、適用限制與重現方式](docs/g04-scoring.md)。這些是本機開發題結果，不能當作官方 benchmark 分數。
