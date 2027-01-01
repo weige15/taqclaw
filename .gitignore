@@ -221,3 +221,39 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# taqclaw local planning, experiments and credentials
+/taqclaw-goals.md
+/local/
+/data/
+/weights/
+/checkpoints/
+/runs/
+/results/
+/outputs/
+/freeze.json
+*.safetensors
+*.gguf
+*.pt
+*.pth
+.env.*
+!.env.example
+secrets/
+secrets.toml
+secrets.json
+credentials.json
+*.key
+*.pem
+/models/
+/datasets/
+/private/
+/rentals/
+/rental*.json
+/questions.jsonl
+/answers.jsonl
+/outputs.jsonl
+*.ckpt
+pytorch_model*.bin
+
+# Local upstream checkouts
+/third_party/

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taqclaw"
+version = "0.1.0"
+description = "CPU preview of task-dependent precision budgets"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+taq = ["torch>=2.0", "numpy>=1.24"]
+model = ["torch==2.8.0", "transformers==4.57.3"]
+# Legacy placeholder. Hardware-specific wheels are selected separately.
+gpu = []
+
+[project.scripts]
+taqclaw = "taqclaw.__main__:main"
+
+[tool.setuptools.package-data]
+taqclaw = ["experiment.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

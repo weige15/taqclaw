@@ -1,0 +1,144 @@
+# taqclaw
+
+方案 A 只比較離線回答品質。先用兩筆合成請求檢查 Math 和 Logic 的混合精度預算。G01 只提供 CPU 範例，安裝後可離線執行，不需 GPU、模型權重、資料集或 API 金鑰。
+
+## 快速開始
+
+在專案根目錄用 Python 3.11 和空白虛擬環境執行。首次安裝需要能取得建置工具與 pytest。
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install '.[test]'
+python -m taqclaw --help
+python -m taqclaw demo
+python -m pytest -q
+```
+
+若已用 uv 管理 Python，可將第一行換成 `"$(uv python find --system 3.11)" -m venv .venv`。
+只跑範例可用 `python -m pip install .`，執行時只用標準函式庫。`taqclaw demo` 與模組命令等效。
+
+| 用途 | 安裝命令 | 內容 |
+| --- | --- | --- |
+| G01 CPU 驗收 | `python -m pip install '.[test]'` | pytest。無 torch 時會略過 `test_taq.py` 和 `test_quantization.py`，不影響 demo |
+| 既有張量測試 | `python -m pip install '.[test,taq]'` | PyTorch、NumPy，CPU wheel 安裝見下方 |
+| 後續模型環境 | `python -m pip install '.[model]'` | PyTorch 2.8.0、Hugging Face Transformers 4.57.3，建議另建環境。單卡檢查使用 CUDA 12.8 版 torch |
+
+G01 到此即可。模型依賴不含權重。單卡驗證命令見下方 G04。舊的 `gpu` 空群組僅為相容保留。
+
+## 讀取模擬結果
+
+JSON 會標出 `simulation: true`。K 是 32 個區塊中使用 W8 的數量，其餘使用 W4。
+預設各送一筆 Math 和 Logic 合成請求。第一組分別用 8 和 24 個 W8 區塊，平均為 16。
+三組的 `mean_k` 都應等於 `main_k`。這只能檢查分配規則，無法推論品質、速度或顯存。
+
+內建[實驗設定](src/taqclaw/experiment.toml)隨套件安裝。範例只讀取 `model.blocks` 與 `budget` 的 `main_k`、`candidate_pairs`，
+每次輸出新的 `run_id` 及整份設定的 `config_sha256`。要試改參數，可直接指定檔案，無須重新安裝。
+
+```bash
+mkdir -p local
+cp -n src/taqclaw/experiment.toml local/trial.toml
+python -m taqclaw demo --config local/trial.toml
+```
+
+命令預設只寫標準輸出。若要保存結果，可在命令後加上 `> "$(mktemp local/demo.XXXXXXXX)"`。
+將私人資料、權重、金鑰和實驗紀錄留在 Git 忽略的 `local/`，不要寫入套件設定。
+
+[實驗約定與待確認項目](docs/protocol.md) · [驗收紀錄與續作位置](docs/progress.md)
+
+## 準備公開資料與檢查評分
+
+從舊版升級先執行 `python -m pip install -e '.[test]'`。若 `local/dev/` 已有快取，直接用第二行。首次下載限指定版本的 GSM8K train 與三份公開 BBH 檔案，約 4.4 MB。
+
+```bash
+python -m taqclaw evaluate --fetch
+python -m taqclaw evaluate
+```
+
+輸出 JSON 中的 `inventory` 列出各切分題數和來源數，`source_overlap` 應為 0。`parser_check` 用 18 題開發題的等價答案、刻意錯答及無效格式抽查評分器，沒有模型推論。每次產物在 `local/runs/<run_id>/`。
+
+| 檔案 | 用途 |
+| --- | --- |
+| `calibration.jsonl`、`development.jsonl`、`validation.jsonl` | 每類分別 455、142、153 題。獨立驗證保留到設定凍結後 |
+| `questions.jsonl` | 三份等量清單依上列順序串接，含標準答案，限評測端持有 |
+| `g04.jsonl` | 固定開發題 Math 和 Logic 各 8 題。以 `g04_sha256` 核對，推論只傳 prompt |
+| `router/` 下的同名切分檔與 `g04.jsonl` | 每行只有 `prompt` 欄位，與對應清單逐行對齊。分類時只傳字串 |
+| `config.json`、`report.json`、`manifest.sha256` | 固定版本、種子與設定，執行結果及檔案校驗碼 |
+
+從執行目錄跑 `sha256sum -c manifest.sha256` 可驗證完整性。不要將舊版全池預測混入新版。**目前只接受 284 題開發清單內的 ID**。
+
+### 比較兩份預測
+
+有預測後，每行一筆 JSON，`id` 取自清單中 `split` 為 `development` 的題目。可用兩個相同格式的檔案比較。以下為欄位示意。
+
+```json
+{"id":"替換為開發題 ID","text":"Final answer: 42","input_truncated":false,"output_truncated":false}
+```
+
+```bash
+python -m taqclaw evaluate --candidate local/candidate.jsonl --reference local/reference.jsonl
+```
+
+只給 `--candidate` 可單獨評分。**分母包含全部開發題**，缺少的預測計零。續跑請依產生順序追加，重播沿用第一筆。比較方向為候選減參考，`delta_pp` 和區間單位皆為百分點。詳見[資料與計分規則](docs/protocol.md#G02)。
+
+## TAQ-IS 選層與權重量化（CPU）
+
+在已啟用的 Python 3.11 環境安裝 CPU 版 PyTorch 和選用依賴。只裝 `.[test]` 且環境沒有 torch 時會略過 TAQ 測試。
+
+```bash
+python -m pip install 'torch==2.8.0+cpu' --index-url https://download.pytorch.org/whl/cpu
+python -m pip install '.[test,taq]'
+python -m pytest -q
+mkdir -p local/runs
+run=$(mktemp -d local/runs/taq.XXXXXXXX)
+python -m taqclaw rank --seed 20270103 --save-g04 "$run/g04.json" > "$run/rank.json"
+echo "$run"
+```
+
+`rank` 只用合成張量。JSON 的 `rankings` 包含 `shared`、`Math`、`Logic`。依實體層號讀取 `info`、`stability`、`combined`。例如 `ranking[0]` 是最重要的層號，`plans` 列出 K=0、8、16、24、32 的 32 個 `bits` 和各自的 `config_sha256`。K=0 全 W4，K=32 全 W8。
+
+**`g04.json` 僅用來檢查推論。** 它取合成共用排名的前 16 層，保存按層號排列的 `bit_map`、量化參數、種子和設定雜湊。沒有使用真題或模型權重，不能用來選正式配置。省略 `--save-g04` 只印排名報告，指定既有檔名會停止。已驗證的檔案路徑見[進度](docs/progress.md)。
+
+用一個小型矩陣檢查量化和還原。函式保留輸入，沿每列的輸入維分組，預設每組 128，輸出同形狀的 FP16 權重。
+
+```python
+import torch
+from taqclaw.quantization import quantize_dequantize
+
+weight = torch.tensor([[0.0, 0.5, 1.5, 15.0]])
+restored = quantize_dequantize(weight, bits=4, group_size=4)
+assert restored.tolist() == [[0.0, 0.0, 2.0, 15.0]]
+```
+
+接現有模型時，用 Python 逐批傳入搜尋校正資料。每批只含一種任務。傳入 32 個 CPU 浮點張量，各為 [題數, token 數, 隱藏維度]，跳過 embedding。mask 為前兩維，省略時視為全部有效。
+
+```python
+from taqclaw.taq import Batch, calibrate, allocate_bits
+
+def select_layers(outputs):
+    batches = (
+        Batch(task, states[1:], mask)
+        for task, states, mask in outputs
+    )
+    reports = calibrate(batches, seed=20270103)
+    return reports, allocate_bits(reports["shared"]["ranking"], 16)
+```
+
+共用排名要求 Math 和 Logic 題數相等，直接混合兩類有效向量。只做專屬排名時用 `calibrate(batches, shared=False)`，可以只傳一種任務。批次界線和順序會影響抽樣。見[演算法與上游核對命令](docs/protocol.md#G03)。
+
+## G04 單卡推論檢查
+
+已有結果時，先用 CPU 從原始權重重算抽樣並核對逐題輸出。這個命令只讀檔，不生成新答案。
+
+```bash
+run=runs/8e0f10fcfd53b1726a59ff3f
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 local/inference/bin/python tools/check_inference.py "$run"
+```
+
+如需補缺，從本機專案根目錄以同一模型環境執行。下例使用已分配的 GPU 0。需要 [G02、G03 的本機產物](docs/progress.md) 和使用者家目錄下 Hugging Face 快取中的 Llama 3.1 8B Instruct 指定版本。程式只讀本機檔案。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 local/inference/bin/python -m taqclaw.inference
+```
+
+輸出在 `runs/<run_id>/`。每題更新 `outputs.jsonl`，結束時查看 `summary.json` 的 `verified`、`missing_or_invalid` 和 `passed`。模型釋放後若仍有 CUDA 配置，程序會先退出，未滿 48 筆時退出碼為 1。確認 `attempts.jsonl` 無錯誤、GPU 已釋放後，重用上方命令續跑。程式會核對設定、逐層證據和逐題雜湊，只補缺失或無效紀錄。程式、套件、硬體或輸入改變會建立新的 run ID。

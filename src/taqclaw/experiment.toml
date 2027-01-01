@@ -1,0 +1,32 @@
+# Proposed offline settings. The demo reads only blocks and budget.
+[model]
+name = "Llama 3.1 8B Instruct"
+blocks = 32
+backend = "Hugging Face Transformers"
+batch_size = 1
+activation = "FP16"
+kv_cache = "FP16"
+
+[quantization]
+method = "groupwise_affine"
+group_size = 128
+weight_bits = [4, 8]
+dequant_dtype = "FP16"
+
+[decoding]
+strategy = "greedy"
+max_input_tokens = 1024
+max_output_tokens = 512
+cross_request_prefix_cache = false
+
+[budget]
+# Each pair is [Math K, Logic K]. Remaining blocks use W4.
+main_k = 16
+candidate_pairs = [[8, 24], [16, 16], [24, 8]]
+shared_candidates = [8, 16, 24]
+
+[data]
+math = "GSM8K"
+logic = "BIG-Bench Hard"
+splits = ["calibration", "development", "validation"]
+balance_tasks_per_split = true
