@@ -348,3 +348,41 @@ def test_g04_reuse_requires_identical_conditions(monkeypatch):
             budget.check_g04({**config, key: None}, old)
     with pytest.raises(ValueError, match="torch"):
         budget.check_g04({**config, "packages": {"torch": "other"}}, old)
+
+
+def test_hard_exit_after_verified_output(tmp_path, saved):
+    import sys
+
+    from taqclaw.budget_usage import Attempt, attempts
+    from taqclaw.development import supervise
+
+    q, config, _, row = saved
+    row.pop("record_sha256")
+    row["seconds"] = 0.0
+    row["record_sha256"] = digest(row)
+    program = """
+import os, sys
+from pathlib import Path
+from taqclaw.budget_usage import Attempt
+from taqclaw.verification import write_atomic
+root = Path(sys.argv[1])
+attempt = Attempt(root, "FP16", 2)
+attempt.save(128, 256)
+write_atomic(root / "outputs.jsonl", sys.argv[2])
+os._exit(87)
+"""
+    command = [sys.executable, "-c", program, str(tmp_path), json.dumps(row) + "\n"]
+    assert supervise(tmp_path, command) == 87
+    rows, _ = load_records(tmp_path, [q, question("b")], config)
+    assert rows == {("FP16", "a"): row}
+    missing = [key for key in ("a", "b") if ("FP16", key) not in rows]
+    assert missing == ["b"]
+    retry = Attempt(tmp_path, "FP16", len(missing))
+    retry.save(100, 200, timing_complete=True)
+    usage = resources(rows, attempts(tmp_path), [])
+    assert usage["timing_complete"] is False
+    assert usage["configurations"]["FP16"]["peak_reserved"] == 256
+    assert (
+        read_json(tmp_path / "sessions.json")[0]["seconds"]
+        >= attempts(tmp_path)[0]["seconds"]
+    )

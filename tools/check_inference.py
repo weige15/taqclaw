@@ -64,7 +64,9 @@ def audit_weights(run, config, maps):
                     require(expected[0].tolist() == sample["actual"], key)
                     groups += 1
             hashes[variant] = digest(data)
-            print(variant, groups, "groups OK", check_negative(data, bits))
+            print(
+                variant, groups, "groups OK, 已攔下刻意錯配", check_negative(data, bits)
+            )
     return hashes
 
 

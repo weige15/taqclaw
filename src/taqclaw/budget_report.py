@@ -15,9 +15,9 @@ from .budget import (
     name_for,
     plans,
     read_json,
-    read_lines,
     roster,
 )
+from .budget_usage import attempts as read_attempts
 from .g04_scoring import QUESTION_HASH, QUESTIONS
 from .questions import TASKS
 from .scoring import MARKER, Prediction, score
@@ -235,10 +235,20 @@ def resources(rows, attempts, historical):
             "estimate_284_hours": (seconds - decoding + decoding * 284 / len(selected))
             / 3600,
         }
+        if any(not e.get("timing_complete", True) for e in events):
+            details[name].update(timing_complete=False, estimate_284_hours=None)
+    complete = all(d.get("timing_complete", True) for d in details.values())
     return {
+        **(
+            {}
+            if complete
+            else {"timing_complete": False, "card_hours_are_lower_bounds": True}
+        ),
         "new_card_hours": sum(e["seconds"] for e in attempts) / 3600,
         "historical_card_hours": sum(e["seconds"] for e in historical) / 3600,
-        "estimate_284_hours": sum(d["estimate_284_hours"] for d in details.values()),
+        "estimate_284_hours": sum(d["estimate_284_hours"] for d in details.values())
+        if complete
+        else None,
         "configurations": details,
     }
 
@@ -261,8 +271,7 @@ def replay(run, questions_path, ranking):
     ):
         raise ValueError("設定、排名、題單或輸出摘要不符")
     rows, proofs = load_records(run, questions, config)
-    events = run / "attempts.jsonl"
-    attempts = read_lines(events) if events.exists() else []
+    attempts = read_attempts(run)
     if (
         summary["verified"] != len(rows)
         or proofs != summary["evidence_sha256"]

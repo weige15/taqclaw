@@ -1,5 +1,13 @@
 # 本機進度
 
+## G05.4 完整 development 共用排名預算比較
+
+**2027-01-01 UTC 完成，等待 review。** [判定與統計](g05-full-development.md) · [公開摘要](g05-full-development.json) · [CPU 複核及續跑](../README.md#g054-完整開發集預算比較)
+
+- 只讀 G05.1 Shared 排名與 development。保留 G05.3 的 96 筆，在 `local/runs/g05-development/sweep` 新增 1,608 筆。六套各 284 題，合計 1,704 筆、255 個來源。GPU 0 全程 1.9667 卡時，剩 1.0333 卡時，已釋放。無需再生成。
+- 完整集固定 K 和 E1b 都尚無合格 baseline。固定 TAQ-8 多答對一題，勝過 (24,8) 的點估計。真實標籤相對隨機分配 +0.53 點，雙側 95% 區間 [−1.78, +2.93]。建議先查 Logic 說謊推理的有效錯答及截斷，暫緩 Router。未使用 validation 或 private test。
+- 舊版 72 組成對區間交叉核對一致。CPU 核對 1,704 筆解碼、1,120 組量化權重抽查及 291 個 FP16 參數。中斷時逐次保存累計用量，缺失尾段只報下界，另由外層程序控管總額。
+
 ## G05.3　固定 Shared 排名的 K-Sweep
 
 **2027-01-01 UTC 完成，等待 review。** [結果與逐題變化](g05-budget-sweep.md) · [彙總 JSON](g05-budget-sweep.json) · [生成、續跑及重算命令](../README.md#g053-共用排名-k-sweep)。基於 `df82426` 的本機變更。Python 3.11.18、torch 2.8.0+cu128、Transformers 4.57.3、CUDA 12.8。沿用 G04 模型、生成設定、開發題及 G04.2 current。只讀 G05.1 真實 Shared 排名，種子 20270103，未執行校正、完整開發集、驗證集或 Router。

@@ -3,7 +3,6 @@
 import argparse
 import fcntl
 import gc
-import json
 import platform
 import time
 from pathlib import Path
@@ -28,6 +27,7 @@ from .budget import (
     read_lines,
     roster,
 )
+from .budget_usage import Attempt, attempts
 from .g04_scoring import OUTPUT_HASH, QUESTIONS
 from .quantization import quantization_settings
 from .verification import digest, file_hash, write_json
@@ -219,15 +219,29 @@ def load_fp16(fingerprint):
 
 
 def generate(
-    run, name, bits, missing, rows, proofs, config, tokenizer, prompts, generation
+    run,
+    name,
+    bits,
+    missing,
+    rows,
+    proofs,
+    config,
+    tokenizer,
+    prompts,
+    generation,
+    deadline,
 ):
     fingerprint = digest(config)
-    start = time.monotonic()
-    attempt = {
-        "configuration": name,
-        "started_unix": time.time(),
-        "missing": len(missing),
-    }
+    log = Attempt(run, name, len(missing))
+    attempt = log.event
+
+    def checkpoint_usage(**details):
+        log.save(
+            torch.cuda.max_memory_allocated(),
+            torch.cuda.max_memory_reserved(),
+            **details,
+        )
+
     torch.cuda.reset_peak_memory_stats()
     model = None
     try:
@@ -239,8 +253,10 @@ def generate(
         if name in proofs and proofs[name] != proof_hash:
             raise ValueError("續跑權重證據不一致")
         write_json(run / f"{name}.json", proof)
-        attempt["load_s"] = time.monotonic() - start
+        checkpoint_usage(load_s=time.monotonic() - log.start)
         for key in missing:
+            if time.monotonic() >= deadline - 45:
+                raise SystemExit("接近卡時上限，已保留檢查點")
             prompt = prompts[key]
             length = len(prompt["ids"])
             truncated = length > config["max_input_tokens"]
@@ -275,6 +291,7 @@ def generate(
             )
             row["record_sha256"] = digest(row)
             rows[name, key] = row
+            checkpoint_usage()
             inference.checkpoint(run / "outputs.jsonl", rows)
             print(
                 f"{len(rows)}/{len(prompts) * len(config['bit_maps'])} {name} {prompt['task']} {row['output_tokens']} tokens",
@@ -288,14 +305,9 @@ def generate(
         gc.collect()
         torch.cuda.empty_cache()
         torch.cuda.synchronize()
-        attempt.update(
-            seconds=time.monotonic() - start,
-            peak_allocated=torch.cuda.max_memory_allocated(),
-            peak_reserved=torch.cuda.max_memory_reserved(),
-            remaining_allocated=torch.cuda.memory_allocated(),
+        checkpoint_usage(
+            timing_complete=True, remaining_allocated=torch.cuda.memory_allocated()
         )
-        with (run / "attempts.jsonl").open("a") as log:
-            log.write(json.dumps(attempt) + "\n")
         print(attempt, flush=True)
     # G04 measured 8.125 MiB of persistent CUDA state after unloading.
     if attempt["remaining_allocated"] > 16 * 2**20:
@@ -317,6 +329,10 @@ def execute(args):
             raise ValueError("需要空目錄或相同設定的 run")
         print("Checking G04 model, tokenizer and generation", flush=True)
         config, tokenizer, prompts, generation = prepare(args, questions, maps)
+        if args.verify_pilot:
+            from .development import verify_pilot
+
+            verify_pilot(args.verify_pilot, config, tokenizer, questions)
         if path.exists() and read_json(path) != config:
             raise ValueError("run 設定不符，請使用新目錄")
         if not path.exists():
@@ -328,6 +344,8 @@ def execute(args):
         for name, bits in maps.items():
             missing = [key for key in prompts if (name, key) not in rows]
             if missing:
+                if time.monotonic() >= args.deadline - 180:
+                    raise SystemExit("剩餘卡時不足以載入下一套")
                 print(f"{name} loading for {len(missing)}", flush=True)
                 generate(
                     run,
@@ -340,11 +358,12 @@ def execute(args):
                     tokenizer,
                     prompts,
                     generation,
+                    args.deadline,
                 )
         rows, proofs = load_records(run, questions, config, tokenizer)
         if len(rows) != len(questions) * len(maps):
             raise ValueError("組合不完整")
-        events = run / "attempts.jsonl"
+
         write_json(
             run / "summary.json",
             {
@@ -353,7 +372,7 @@ def execute(args):
                 "reused_g04": sum("source_run_sha256" in r for r in rows.values()),
                 "evidence_sha256": proofs,
                 "outputs_sha256": file_hash(run / "outputs.jsonl"),
-                "attempts": read_lines(events) if events.exists() else [],
+                "attempts": attempts(run),
             },
         )
         print("Verified", len(rows))
@@ -367,6 +386,10 @@ def main():
     parser.add_argument("--k", type=int, nargs="*", default=BUDGETS)
     parser.add_argument("--fp16", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--reuse-g04", type=Path, help="核對後只沿用 W4、W8")
+    parser.add_argument("--verify-pilot", type=Path, help="核對 G05.3 與新增題單")
+    parser.add_argument(
+        "--deadline", type=float, default=float("inf"), help=argparse.SUPPRESS
+    )
     args = parser.parse_args()
     try:
         execute(args)

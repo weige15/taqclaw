@@ -214,7 +214,7 @@ for file in g05-budget-sweep.json g05-budget-accuracy.svg g05-budget-oracle.svg;
 done
 ```
 
-**生成或續跑** 使用 G04 模型環境、原始快取和指定的單卡。以下為本次命令。只在需要生成時執行，已有完整 run 可直接離線重算。
+**生成或續跑** 使用 G04 模型環境、原始快取和指定的單卡。以下為 G05.3 原始命令。新版計時程式的設定雜湊不同，已有的舊 run 請直接用上方 CPU 命令驗證，保留原目錄供 G05.4 使用。
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 local/inference/bin/python -m taqclaw.budget_sweep \
@@ -226,3 +226,35 @@ CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 local/inference/bin/python -m taqclaw.bu
 - 兩個 CLI 共用 `--questions`、`--ranking` 和 `--run`。題單接受 G02 development JSONL，預設固定 G04 題單。排名路徑可搬移，內容須符合 G05.1 原檔雜湊、Shared、種子 20270103 和真實標記。
 - `--k` 接受不重複的 0–32 整數。例 `--k 8 16 --no-fp16` 只建兩套，`--k --fp16` 只建參考。自訂題單請省略 `--reuse-g04`，自訂實驗重算時省略 `--check-g05`，各用獨立的 run 和輸出目錄。兩任務及五個 K 齊全才列 Oracle，另有 FP16 才輸出兩張圖。
 - `--reuse-g04` 僅核對並匯入 W4、W8。核對不符會停止，可記錄原因後省略此選項生成缺項。逐題原子寫入，續跑沿用原命令。設定、紀錄或權重證據不符時先保留原目錄查驗。請將 run 放在已忽略的 `local/` 下。
+
+## G05.4 完整開發集預算比較
+
+[決策與結果](docs/g05-full-development.md) · [彙總 JSON](docs/g05-full-development.json) · [Accuracy vs K](docs/g05-full-accuracy.svg) · [Oracle](docs/g05-full-oracle.svg) · [成對區間](docs/g05-full-gaps.svg)
+
+**建議暫緩 Router。** 完整 284 題中，固定 TAQ-8 為 80.63%，真實標籤 (24,8) 為 80.28%，固定 TAQ-16 為 77.46%。(24,8) 比同配比隨機分配高 0.53 個百分點，95% 區間跨零。完整集的固定 K 與 E1b 都尚無合格 baseline。
+
+**從本機原始紀錄重算** 使用以下 CPU 命令。重算需要原始 G02 的 `development.jsonl`、`g04.jsonl`、G05.3 的 `local/runs/g05-budget` 和本次的 `local/runs/g05-development`。固定題單位置見 [development.py](src/taqclaw/development.py)。不下載資料或模型。
+
+```bash
+CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q
+.venv/bin/python -m taqclaw.development_report --out local/review
+for file in g05-full-development.json g05-full-accuracy.svg g05-full-oracle.svg g05-full-gaps.svg; do
+  cmp "local/review/$file" "docs/$file" || exit 1
+done
+
+# 選用，需本機 G04 模型環境和原始權重，CPU 重新核對 token 與權重
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 \
+  local/inference/bin/python -m tools.check_development
+```
+
+**只在缺少新增推論時生成或續跑**。先通過 CPU 測試與 G05.3 原始紀錄核對。第一行只準備 268 題差集。第二行用固定單卡和新目錄，驗證後只補未完成組合。最後一行可從別的終端看進度。
+
+```bash
+.venv/bin/python -m taqclaw.development
+CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 local/inference/bin/python -m taqclaw.development --generate
+.venv/bin/python -m taqclaw.development --status
+```
+
+- 保留整個 `local/runs/g05-development/`。外層 `sessions.json` 按單卡程序牆鐘扣抵 3 卡時，含啟動和失敗。內層 `sweep/attempts.jsonl` 每次載入一筆，逐題原子替換累計秒數和峰值，再保存答案。兩者有重疊，請勿相加。
+- 續跑使用相同命令。程序突斷時已落盤的題目會重新驗證，`timing_complete=false` 的內層計時只有下界。外層若也中斷，能核對同次開機的單調時鐘時會保守計入停機空檔，無法核對則保留預扣額。不可換目錄重置額度。
+- 只需 CPU 重算時不必啟動生成命令。缺失、錯置、雜湊不符或卡時不足時，保留原始檔案查驗。請勿提交本機題單、逐題輸出、權重與檢查點。

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 480" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#142e47" role="img">
+<title>Oracle allocation compared with the label-free 50/50 mixture</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="40" text-anchor="start" font-weight="700" fill="#142e47" font-size="23">Task allocation  /  284 development questions</text>
+<text x="28" y="70" text-anchor="start" font-weight="400" fill="#486075" font-size="16">K in Math / Logic order. Diamonds show macro accuracy. Dashed line shows the random expectation.</text>
+<text x="28" y="116" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">Policy</text>
+<text x="685" y="116" text-anchor="end" font-weight="700" fill="#142e47" font-size="16">Macro</text>
+<text x="790" y="116" text-anchor="end" font-weight="700" fill="#a74417" font-size="16">Math</text>
+<text x="897" y="116" text-anchor="end" font-weight="700" fill="#007566" font-size="16">Logic</text>
+<text x="1010" y="116" text-anchor="end" font-weight="700" fill="#142e47" font-size="16">Token K</text>
+<text x="200.0" y="116" text-anchor="middle" font-weight="400" fill="#486075" font-size="14">76%</text>
+<path d="M200.0 128V423" stroke="#dbe4ea"/>
+<text x="292.25" y="116" text-anchor="middle" font-weight="400" fill="#486075" font-size="14">78%</text>
+<path d="M292.25 128V423" stroke="#dbe4ea"/>
+<text x="384.5" y="116" text-anchor="middle" font-weight="400" fill="#486075" font-size="14">80%</text>
+<path d="M384.5 128V423" stroke="#dbe4ea"/>
+<text x="476.75" y="116" text-anchor="middle" font-weight="400" fill="#486075" font-size="14">82%</text>
+<path d="M476.75 128V423" stroke="#dbe4ea"/>
+<text x="569.0" y="116" text-anchor="middle" font-weight="400" fill="#486075" font-size="14">84%</text>
+<path d="M569.0 128V423" stroke="#dbe4ea"/>
+<path d="M373.13 128V423" stroke="#486075" stroke-dasharray="5 4" stroke-width="2"/>
+<text x="28" y="155" text-anchor="start" font-weight="700" fill="#5444ad" font-size="16">8/24</text>
+<path d="M348.77 141l9 9 -9 9 -9 -9Z" fill="#5444ad"/>
+<text x="685" y="155" text-anchor="end" font-weight="700" fill="#5444ad" font-size="16">79.23%</text>
+<text x="1010" y="155" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">15.45</text>
+<text x="790" y="155" text-anchor="end" font-weight="400" fill="#a74417" font-size="16">92.96%</text>
+<text x="897" y="155" text-anchor="end" font-weight="400" fill="#007566" font-size="16">65.49%</text>
+<text x="28" y="205" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">16/16</text>
+<path d="M267.56 191l9 9 -9 9 -9 -9Z" fill="#142e47"/>
+<text x="685" y="205" text-anchor="end" font-weight="700" fill="#142e47" font-size="16">77.46%</text>
+<text x="1010" y="205" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">16.00</text>
+<text x="790" y="205" text-anchor="end" font-weight="400" fill="#a74417" font-size="16">90.14%</text>
+<text x="897" y="205" text-anchor="end" font-weight="400" fill="#007566" font-size="16">64.79%</text>
+<text x="28" y="255" text-anchor="start" font-weight="700" fill="#5444ad" font-size="16">24/8</text>
+<path d="M397.49 241l9 9 -9 9 -9 -9Z" fill="#5444ad"/>
+<text x="685" y="255" text-anchor="end" font-weight="700" fill="#5444ad" font-size="16">80.28%</text>
+<text x="1010" y="255" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">16.84</text>
+<text x="790" y="255" text-anchor="end" font-weight="400" fill="#a74417" font-size="16">92.25%</text>
+<text x="897" y="255" text-anchor="end" font-weight="400" fill="#007566" font-size="16">68.31%</text>
+<text x="28" y="305" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">Random 8/24</text>
+<path d="M373.13 291l9 9 -9 9 -9 -9Z" fill="#142e47"/>
+<text x="685" y="305" text-anchor="end" font-weight="700" fill="#142e47" font-size="16">79.75%</text>
+<text x="1010" y="305" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">16.14</text>
+<text x="790" y="305" text-anchor="end" font-weight="400" fill="#a74417" font-size="16">92.61%</text>
+<text x="897" y="305" text-anchor="end" font-weight="400" fill="#007566" font-size="16">66.9%</text>
+<text x="28" y="355" text-anchor="start" font-weight="700" fill="#486075" font-size="16">0/32</text>
+<path d="M511.18 341l9 9 -9 9 -9 -9Z" fill="#486075"/>
+<text x="685" y="355" text-anchor="end" font-weight="700" fill="#486075" font-size="16">82.75%</text>
+<text x="1010" y="355" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">13.83</text>
+<text x="790" y="355" text-anchor="end" font-weight="400" fill="#a74417" font-size="16">87.32%</text>
+<text x="897" y="355" text-anchor="end" font-weight="400" fill="#007566" font-size="16">78.17%</text>
+<text x="28" y="405" text-anchor="start" font-weight="700" fill="#486075" font-size="16">32/0</text>
+<path d="M494.94 391l9 9 -9 9 -9 -9Z" fill="#486075"/>
+<text x="685" y="405" text-anchor="end" font-weight="700" fill="#486075" font-size="16">82.39%</text>
+<text x="1010" y="405" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">17.27</text>
+<text x="790" y="405" text-anchor="end" font-weight="400" fill="#a74417" font-size="16">94.37%</text>
+<text x="897" y="405" text-anchor="end" font-weight="400" fill="#007566" font-size="16">70.42%</text>
+<text x="28" y="458" text-anchor="start" font-weight="400" fill="#486075" font-size="16">16/16 = fixed TAQ-16. The last two rows are diagnostics. Token K weights input and generated tokens.</text>
+</svg>

@@ -31,7 +31,11 @@ def percent(value):
     return f"{value * 100:.2f}".rstrip("0").rstrip(".") + "%"
 
 
-def curves(results):
+def curves(results, *, lower_percent=0):
+    def position(value):
+        lower = lower_percent / 100
+        return 329 - 224 * ((value - lower) / (1 - lower))
+
     svg = canvas("Task accuracy by number of W8 layers, with FP16 references", 415)
     for offset, (task, color) in enumerate(COLORS.items()):
         start = 100 + offset * 520
@@ -48,9 +52,10 @@ def curves(results):
         for i in range(5):
             y = 329 - i * 56
             svg.append(f'<path d="M{start - 25} {y}h415" stroke="{GRID}"/>')
-            svg.append(label(start - 40, y + 5, f"{25 * i}%", "end", SUBTLE, 14))
+            tick = lower_percent + (100 - lower_percent) * i / 4
+            svg.append(label(start - 40, y + 5, f"{tick:g}%", "end", SUBTLE, 14))
         svg.append(
-            f'<path d="M{start - 25} {329 - 224 * ref}h415" stroke="{SUBTLE}" stroke-width="2" stroke-dasharray="6 4"/>'
+            f'<path d="M{start - 25} {position(ref)}h415" stroke="{SUBTLE}" stroke-width="2" stroke-dasharray="6 4"/>'
         )
         points = []
         labels = []
@@ -61,7 +66,7 @@ def curves(results):
             above = (
                 max(values[max(i - 1, 0) : i + 2]) - accuracy < 0.15 or accuracy < 0.15
             )
-            y = 329 - 224 * accuracy
+            y = position(accuracy)
             points.append(f"{x},{y}")
             label_y = y - 16 if above else y + 27
             labels.extend(
