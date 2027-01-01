@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" font-family="sans-serif" font-size="16" fill="#17324b">
+<rect width="100%" height="100%" fill="white"/>
+<text x="24" y="32" text-anchor="start" fill="#17324b">TAQ-IS   /   Combined score</text>
+<text x="750" y="32" text-anchor="middle" fill="#2254ad">Shared</text>
+<text x="870" y="32" text-anchor="middle" fill="#ba4718">Math</text>
+<text x="990" y="32" text-anchor="middle" fill="#007965">Logic</text>
+<text x="64" y="440.0" text-anchor="middle" fill="#17324b">-2</text>
+<path stroke="#dce5ee" d="M90 435.0h1000"/>
+<text x="64" y="347.5" text-anchor="middle" fill="#17324b">-1</text>
+<path stroke="#dce5ee" d="M90 342.5h1000"/>
+<text x="64" y="255.0" text-anchor="middle" fill="#17324b">0</text>
+<path stroke="#718398" d="M90 250.0h1000"/>
+<text x="64" y="162.5" text-anchor="middle" fill="#17324b">1</text>
+<path stroke="#dce5ee" d="M90 157.5h1000"/>
+<text x="64" y="70.0" text-anchor="middle" fill="#17324b">2</text>
+<path stroke="#dce5ee" d="M90 65.0h1000"/>
+<text x="110" y="465" text-anchor="middle" fill="#17324b">0</text>
+<text x="141" y="465" text-anchor="middle" fill="#17324b">1</text>
+<text x="172" y="465" text-anchor="middle" fill="#17324b">2</text>
+<text x="203" y="465" text-anchor="middle" fill="#17324b">3</text>
+<text x="234" y="465" text-anchor="middle" fill="#17324b">4</text>
+<text x="265" y="465" text-anchor="middle" fill="#17324b">5</text>
+<text x="296" y="465" text-anchor="middle" fill="#17324b">6</text>
+<text x="327" y="465" text-anchor="middle" fill="#17324b">7</text>
+<text x="358" y="465" text-anchor="middle" fill="#17324b">8</text>
+<text x="389" y="465" text-anchor="middle" fill="#17324b">9</text>
+<text x="420" y="465" text-anchor="middle" fill="#17324b">10</text>
+<text x="451" y="465" text-anchor="middle" fill="#17324b">11</text>
+<text x="482" y="465" text-anchor="middle" fill="#17324b">12</text>
+<text x="513" y="465" text-anchor="middle" fill="#17324b">13</text>
+<text x="544" y="465" text-anchor="middle" fill="#17324b">14</text>
+<text x="575" y="465" text-anchor="middle" fill="#17324b">15</text>
+<text x="606" y="465" text-anchor="middle" fill="#17324b">16</text>
+<text x="637" y="465" text-anchor="middle" fill="#17324b">17</text>
+<text x="668" y="465" text-anchor="middle" fill="#17324b">18</text>
+<text x="699" y="465" text-anchor="middle" fill="#17324b">19</text>
+<text x="730" y="465" text-anchor="middle" fill="#17324b">20</text>
+<text x="761" y="465" text-anchor="middle" fill="#17324b">21</text>
+<text x="792" y="465" text-anchor="middle" fill="#17324b">22</text>
+<text x="823" y="465" text-anchor="middle" fill="#17324b">23</text>
+<text x="854" y="465" text-anchor="middle" fill="#17324b">24</text>
+<text x="885" y="465" text-anchor="middle" fill="#17324b">25</text>
+<text x="916" y="465" text-anchor="middle" fill="#17324b">26</text>
+<text x="947" y="465" text-anchor="middle" fill="#17324b">27</text>
+<text x="978" y="465" text-anchor="middle" fill="#17324b">28</text>
+<text x="1009" y="465" text-anchor="middle" fill="#17324b">29</text>
+<text x="1040" y="465" text-anchor="middle" fill="#17324b">30</text>
+<text x="1071" y="465" text-anchor="middle" fill="#17324b">31</text>
+<text x="12" y="465" text-anchor="start" fill="#17324b">Layer</text>
+<polyline points="110,136.31 141,268.96 172,268.55 203,268.44 234,265.35 265,263.99 296,265.97 327,261.01 358,264.66 389,267.46 420,264.01 451,266.76 482,256.65 513,262.28 544,261.67 575,265.24 606,249.54 637,245.25 668,262.41 699,252.65 730,260.33 761,246.28 792,251.75 823,239.27 854,253.43 885,231.68 916,240.36 947,222.14 978,248.88 1009,246.12 1040,101.47 1071,341.11" stroke="#2254ad" fill="none" stroke-width="2"/>
+<circle cx="110" cy="136.31" r="3.6" fill="#2254ad"><title>shared 0: 1.22904</title></circle>
+<circle cx="141" cy="268.96" r="3.6" fill="#2254ad"><title>shared 1: -0.20493</title></circle>
+<circle cx="172" cy="268.55" r="3.6" fill="#2254ad"><title>shared 2: -0.20049</title></circle>
+<circle cx="203" cy="268.44" r="3.6" fill="#2254ad"><title>shared 3: -0.19931</title></circle>
+<circle cx="234" cy="265.35" r="3.6" fill="#2254ad"><title>shared 4: -0.16596</title></circle>
+<circle cx="265" cy="263.99" r="3.6" fill="#2254ad"><title>shared 5: -0.15121</title></circle>
+<circle cx="296" cy="265.97" r="3.6" fill="#2254ad"><title>shared 6: -0.17265</title></circle>
+<circle cx="327" cy="261.01" r="3.6" fill="#2254ad"><title>shared 7: -0.11904</title></circle>
+<circle cx="358" cy="264.66" r="3.6" fill="#2254ad"><title>shared 8: -0.15854</title></circle>
+<circle cx="389" cy="267.46" r="3.6" fill="#2254ad"><title>shared 9: -0.18877</title></circle>
+<circle cx="420" cy="264.01" r="3.6" fill="#2254ad"><title>shared 10: -0.15150</title></circle>
+<circle cx="451" cy="266.76" r="3.6" fill="#2254ad"><title>shared 11: -0.18118</title></circle>
+<circle cx="482" cy="256.65" r="3.6" fill="#2254ad"><title>shared 12: -0.07185</title></circle>
+<circle cx="513" cy="262.28" r="3.6" fill="#2254ad"><title>shared 13: -0.13280</title></circle>
+<circle cx="544" cy="261.67" r="3.6" fill="#2254ad"><title>shared 14: -0.12620</title></circle>
+<circle cx="575" cy="265.24" r="3.6" fill="#2254ad"><title>shared 15: -0.16478</title></circle>
+<circle cx="606" cy="249.54" r="3.6" fill="#2254ad"><title>shared 16: 0.00494</title></circle>
+<circle cx="637" cy="245.25" r="3.6" fill="#2254ad"><title>shared 17: 0.05140</title></circle>
+<circle cx="668" cy="262.41" r="3.6" fill="#2254ad"><title>shared 18: -0.13421</title></circle>
+<circle cx="699" cy="252.65" r="3.6" fill="#2254ad"><title>shared 19: -0.02864</title></circle>
+<circle cx="730" cy="260.33" r="3.6" fill="#2254ad"><title>shared 20: -0.11172</title></circle>
+<circle cx="761" cy="246.28" r="3.6" fill="#2254ad"><title>shared 21: 0.04024</title></circle>
+<circle cx="792" cy="251.75" r="3.6" fill="#2254ad"><title>shared 22: -0.01896</title></circle>
+<circle cx="823" cy="239.27" r="3.6" fill="#2254ad"><title>shared 23: 0.11597</title></circle>
+<circle cx="854" cy="253.43" r="3.6" fill="#2254ad"><title>shared 24: -0.03704</title></circle>
+<circle cx="885" cy="231.68" r="3.6" fill="#2254ad"><title>shared 25: 0.19805</title></circle>
+<circle cx="916" cy="240.36" r="3.6" fill="#2254ad"><title>shared 26: 0.10423</title></circle>
+<circle cx="947" cy="222.14" r="3.6" fill="#2254ad"><title>shared 27: 0.30117</title></circle>
+<circle cx="978" cy="248.88" r="3.6" fill="#2254ad"><title>shared 28: 0.01205</title></circle>
+<circle cx="1009" cy="246.12" r="3.6" fill="#2254ad"><title>shared 29: 0.04194</title></circle>
+<circle cx="1040" cy="101.47" r="3.6" fill="#2254ad"><title>shared 30: 1.60575</title></circle>
+<circle cx="1071" cy="341.11" r="3.6" fill="#2254ad"><title>shared 31: -0.98498</title></circle>
+<polyline points="110,139.87 141,271.8 172,270.75 203,271.01 234,270.45 265,269.91 296,270.37 327,265.43 358,270.82 389,269.45 420,114.27 451,267.61 482,117.6 513,261.05 544,266.07 575,258.23 606,255.86 637,267.86 668,260.84 699,259.3 730,257.08 761,254.35 792,258.44 823,248.18 854,265.37 885,253.1 916,240.49 947,247.64 978,252.72 1009,250.32 1040,192.82 1071,380.92" stroke="#ba4718" fill="none" stroke-width="2"/>
+<circle cx="110" cy="139.87" r="3.6" fill="#ba4718"><title>Math 0: 1.19061</title></circle>
+<circle cx="141" cy="271.8" r="3.6" fill="#ba4718"><title>Math 1: -0.23572</title></circle>
+<circle cx="172" cy="270.75" r="3.6" fill="#ba4718"><title>Math 2: -0.22438</title></circle>
+<circle cx="203" cy="271.01" r="3.6" fill="#ba4718"><title>Math 3: -0.22714</title></circle>
+<circle cx="234" cy="270.45" r="3.6" fill="#ba4718"><title>Math 4: -0.22108</title></circle>
+<circle cx="265" cy="269.91" r="3.6" fill="#ba4718"><title>Math 5: -0.21522</title></circle>
+<circle cx="296" cy="270.37" r="3.6" fill="#ba4718"><title>Math 6: -0.22019</title></circle>
+<circle cx="327" cy="265.43" r="3.6" fill="#ba4718"><title>Math 7: -0.16685</title></circle>
+<circle cx="358" cy="270.82" r="3.6" fill="#ba4718"><title>Math 8: -0.22511</title></circle>
+<circle cx="389" cy="269.45" r="3.6" fill="#ba4718"><title>Math 9: -0.21023</title></circle>
+<circle cx="420" cy="114.27" r="3.6" fill="#ba4718"><title>Math 10: 1.46734</title></circle>
+<circle cx="451" cy="267.61" r="3.6" fill="#ba4718"><title>Math 11: -0.19033</title></circle>
+<circle cx="482" cy="117.6" r="3.6" fill="#ba4718"><title>Math 12: 1.43139</title></circle>
+<circle cx="513" cy="261.05" r="3.6" fill="#ba4718"><title>Math 13: -0.11949</title></circle>
+<circle cx="544" cy="266.07" r="3.6" fill="#ba4718"><title>Math 14: -0.17370</title></circle>
+<circle cx="575" cy="258.23" r="3.6" fill="#ba4718"><title>Math 15: -0.08900</title></circle>
+<circle cx="606" cy="255.86" r="3.6" fill="#ba4718"><title>Math 16: -0.06337</title></circle>
+<circle cx="637" cy="267.86" r="3.6" fill="#ba4718"><title>Math 17: -0.19313</title></circle>
+<circle cx="668" cy="260.84" r="3.6" fill="#ba4718"><title>Math 18: -0.11721</title></circle>
+<circle cx="699" cy="259.3" r="3.6" fill="#ba4718"><title>Math 19: -0.10057</title></circle>
+<circle cx="730" cy="257.08" r="3.6" fill="#ba4718"><title>Math 20: -0.07658</title></circle>
+<circle cx="761" cy="254.35" r="3.6" fill="#ba4718"><title>Math 21: -0.04702</title></circle>
+<circle cx="792" cy="258.44" r="3.6" fill="#ba4718"><title>Math 22: -0.09122</title></circle>
+<circle cx="823" cy="248.18" r="3.6" fill="#ba4718"><title>Math 23: 0.01964</title></circle>
+<circle cx="854" cy="265.37" r="3.6" fill="#ba4718"><title>Math 24: -0.16613</title></circle>
+<circle cx="885" cy="253.1" r="3.6" fill="#ba4718"><title>Math 25: -0.03350</title></circle>
+<circle cx="916" cy="240.49" r="3.6" fill="#ba4718"><title>Math 26: 0.10276</title></circle>
+<circle cx="947" cy="247.64" r="3.6" fill="#ba4718"><title>Math 27: 0.02552</title></circle>
+<circle cx="978" cy="252.72" r="3.6" fill="#ba4718"><title>Math 28: -0.02935</title></circle>
+<circle cx="1009" cy="250.32" r="3.6" fill="#ba4718"><title>Math 29: -0.00348</title></circle>
+<circle cx="1040" cy="192.82" r="3.6" fill="#ba4718"><title>Math 30: 0.61814</title></circle>
+<circle cx="1071" cy="380.92" r="3.6" fill="#ba4718"><title>Math 31: -1.41540</title></circle>
+<polyline points="110,135.97 141,273.26 172,273.17 203,141.25 234,272.83 265,271.73 296,271.29 327,140.66 358,271.54 389,266.55 420,271.44 451,272.81 482,265.04 513,271.72 544,270.33 575,267.74 606,266.58 637,265.47 668,263.75 699,252.27 730,260.88 761,263.88 792,241.94 823,150.15 854,150.77 885,263.11 916,268.34 947,264.66 978,241.24 1009,250.14 1040,254.24 1071,405.24" stroke="#007965" fill="none" stroke-width="2"/>
+<circle cx="110" cy="135.97" r="3.6" fill="#007965"><title>Logic 0: 1.23280</title></circle>
+<circle cx="141" cy="273.26" r="3.6" fill="#007965"><title>Logic 1: -0.25148</title></circle>
+<circle cx="172" cy="273.17" r="3.6" fill="#007965"><title>Logic 2: -0.25053</title></circle>
+<circle cx="203" cy="141.25" r="3.6" fill="#007965"><title>Logic 3: 1.17563</title></circle>
+<circle cx="234" cy="272.83" r="3.6" fill="#007965"><title>Logic 4: -0.24677</title></circle>
+<circle cx="265" cy="271.73" r="3.6" fill="#007965"><title>Logic 5: -0.23496</title></circle>
+<circle cx="296" cy="271.29" r="3.6" fill="#007965"><title>Logic 6: -0.23021</title></circle>
+<circle cx="327" cy="140.66" r="3.6" fill="#007965"><title>Logic 7: 1.18211</title></circle>
+<circle cx="358" cy="271.54" r="3.6" fill="#007965"><title>Logic 8: -0.23292</title></circle>
+<circle cx="389" cy="266.55" r="3.6" fill="#007965"><title>Logic 9: -0.17887</title></circle>
+<circle cx="420" cy="271.44" r="3.6" fill="#007965"><title>Logic 10: -0.23175</title></circle>
+<circle cx="451" cy="272.81" r="3.6" fill="#007965"><title>Logic 11: -0.24660</title></circle>
+<circle cx="482" cy="265.04" r="3.6" fill="#007965"><title>Logic 12: -0.16261</title></circle>
+<circle cx="513" cy="271.72" r="3.6" fill="#007965"><title>Logic 13: -0.23481</title></circle>
+<circle cx="544" cy="270.33" r="3.6" fill="#007965"><title>Logic 14: -0.21975</title></circle>
+<circle cx="575" cy="267.74" r="3.6" fill="#007965"><title>Logic 15: -0.19181</title></circle>
+<circle cx="606" cy="266.58" r="3.6" fill="#007965"><title>Logic 16: -0.17928</title></circle>
+<circle cx="637" cy="265.47" r="3.6" fill="#007965"><title>Logic 17: -0.16728</title></circle>
+<circle cx="668" cy="263.75" r="3.6" fill="#007965"><title>Logic 18: -0.14862</title></circle>
+<circle cx="699" cy="252.27" r="3.6" fill="#007965"><title>Logic 19: -0.02450</title></circle>
+<circle cx="730" cy="260.88" r="3.6" fill="#007965"><title>Logic 20: -0.11762</title></circle>
+<circle cx="761" cy="263.88" r="3.6" fill="#007965"><title>Logic 21: -0.15008</title></circle>
+<circle cx="792" cy="241.94" r="3.6" fill="#007965"><title>Logic 22: 0.08716</title></circle>
+<circle cx="823" cy="150.15" r="3.6" fill="#007965"><title>Logic 23: 1.07941</title></circle>
+<circle cx="854" cy="150.77" r="3.6" fill="#007965"><title>Logic 24: 1.07274</title></circle>
+<circle cx="885" cy="263.11" r="3.6" fill="#007965"><title>Logic 25: -0.14168</title></circle>
+<circle cx="916" cy="268.34" r="3.6" fill="#007965"><title>Logic 26: -0.19826</title></circle>
+<circle cx="947" cy="264.66" r="3.6" fill="#007965"><title>Logic 27: -0.15848</title></circle>
+<circle cx="978" cy="241.24" r="3.6" fill="#007965"><title>Logic 28: 0.09469</title></circle>
+<circle cx="1009" cy="250.14" r="3.6" fill="#007965"><title>Logic 29: -0.00156</title></circle>
+<circle cx="1040" cy="254.24" r="3.6" fill="#007965"><title>Logic 30: -0.04582</title></circle>
+<circle cx="1071" cy="405.24" r="3.6" fill="#007965"><title>Logic 31: -1.67830</title></circle>
+</svg>

@@ -36,7 +36,23 @@ def main() -> None:
         metavar="FILE",
         help="另存合成 K=16 配置，僅供 G04 推論檢查，不覆寫既有檔案",
     )
+    calibration = commands.add_parser(
+        "calibrate", help="單卡 FP16 校正，固定 Math、Logic 各 8 題"
+    )
+    calibration.add_argument(
+        "--questions", type=Path, help="G02 calibration.jsonl（核對 SHA-256）"
+    )
     args = parser.parse_args()
+    if args.command == "calibrate":
+        try:
+            from .calibration import execute
+
+            print(execute(args.questions))
+        except ImportError as error:
+            calibration.error(f"{error}，請安裝 model 選用依賴")
+        except (OSError, ValueError) as error:
+            calibration.error(str(error))
+        return
     if args.command == "rank":
         try:
             from .taq import g04_config, simulate

@@ -153,3 +153,16 @@ python -m taqclaw.g04_scoring > local/g04-scoring/report.json
 ```
 
 每配置固定 16 題。JSON 列出現有評分、strict-match 及 flexible-extract 的 Math、Logic、Macro、各題判定和截斷題號。用 `scripts/setup_lm_eval.sh` 可另行下載固定版本的 EleutherAI 原始碼供查閱。詳見[逐題結果、適用限制與重現方式](docs/g04-scoring.md)。這些是本機開發題結果，不能當作官方 benchmark 分數。
+
+## G05.1 真實模型校正
+
+[實測排名、分數圖與 K=16 配置](docs/g05-calibration.md) · [三份排名 JSON](docs/g05-rankings.json)。直接讀取 `rankings.Math.bit_map["16"]` 即可取得按層號排列的 32 個位元值。另有 `shared`、`Logic`，K 可選 8、16、24。
+
+需要重新校正時，在專案根目錄使用 G04 的 GPU 環境和原始模型快取。以下命令會建立新目錄，跑 **16 次前向運算**。只查閱結果時無須執行。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 \
+  local/inference/bin/python -m taqclaw calibrate
+```
+
+預設使用 [G02 主目錄](docs/progress.md) 的 `calibration.jsonl`。若檔案已搬移，可加 `--questions 路徑/calibration.jsonl`，程式會核對完整檔案雜湊。最後一行顯示 `local/runs/<run_id>/rank.json`。在該目錄執行 `sha256sum -c manifest.sha256` 核對排名、設定和抽樣清單。沒有 manifest 代表未完成，無法從中途恢復。此命令固定每任務 8 題，無生成或評分。

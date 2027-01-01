@@ -1,5 +1,24 @@
 # 本機進度
 
+## G05.1　真實模型 TAQ-IS 校正
+
+**2027-01-01 UTC 完成。** [實測報告與圖表](g05-calibration.md) · [完整 JSON](g05-rankings.json)。基於 `f81abbf6f40f37752edf8ffa99f51db15b29e4e3` 和本機新增 CLI。沿用 G04 的原始 Llama 3.1 8B Instruct、tokenizer、聊天模板及 FP16。只用 G02 校正題各 8 題，16 次單卡前向，Shared 1,664、Math 835、Logic 829 個有效 token。三份均為 `simulation=false`。未生成回答、計算 Accuracy、執行 910 題或改動 TAQ-IS。
+
+- Run `local/runs/faf7bfb62ae4405596da568b4dfae32d/`，rank.json SHA-256 為 `3e29943a3ac5ccef09590df1f831fbd7b5803fd239323c5b70503848da788d66`。三份排名、分數、精度表、雜湊和 Spearman 核對通過。Math 與 Logic 的 K=16 重疊 12 層。已記錄首 token 抽樣與高名次的關聯，尚無品質結論。
+- RTX 3090 GPU 0，峰值 allocated 15.022 GiB，前向 0.903 秒、CPU 排名 131.90 秒，整個 CLI 上限 0.0522 卡時。CPU 排名期間顯存未完全釋放，退出後回到 1 MiB。新增垃圾回收和剩餘配置量記錄，未額外啟動 GPU 測試。
+- [校正命令](../README.md#g051-真實模型校正) 僅執行一次。完整 CPU pytest 143 passed。以下為離線複核命令。止於 G05.1，等待 review。
+
+```bash
+export CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1
+run=local/runs/faf7bfb62ae4405596da568b4dfae32d
+(cd "$run" && sha256sum -c manifest.sha256)
+cmp "$run/rank.json" docs/g05-rankings.json
+.venv/bin/python tools/check_calibration_positions.py "$run"
+.venv/bin/python -m pytest -q
+.venv/bin/ruff check src tests tools
+git diff --check
+```
+
 ## G04.2　回答品質離線評分
 
 **2027-01-01 UTC 完成。** [評分方法、逐題變化與重現命令](g04-scoring.md)。沿用 G04 的 48 筆真實輸出，三配置各 16 題。現有評分器下 W4 12/16、W8 13/16、Mixed-16 11/16。格式錯誤依序 1、1、2 筆，輸出截斷 2、0、3 筆，無輸入截斷。
