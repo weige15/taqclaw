@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 415" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#142e47" role="img">
+<title>Task accuracy by number of W8 layers, with FP16 references</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="38" text-anchor="start" font-weight="700" fill="#a74417" font-size="23">Math</text>
+<text x="30" y="65" text-anchor="start" font-weight="400" fill="#486075" font-size="16">8 questions</text>
+<path d="M325 33h36" stroke="#486075" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="370" y="38" text-anchor="start" font-weight="400" fill="#486075" font-size="16">FP16  87.5%</text>
+<path d="M75 329h415" stroke="#dbe4ea"/>
+<text x="60" y="334" text-anchor="end" font-weight="400" fill="#486075" font-size="14">0%</text>
+<path d="M75 273h415" stroke="#dbe4ea"/>
+<text x="60" y="278" text-anchor="end" font-weight="400" fill="#486075" font-size="14">25%</text>
+<path d="M75 217h415" stroke="#dbe4ea"/>
+<text x="60" y="222" text-anchor="end" font-weight="400" fill="#486075" font-size="14">50%</text>
+<path d="M75 161h415" stroke="#dbe4ea"/>
+<text x="60" y="166" text-anchor="end" font-weight="400" fill="#486075" font-size="14">75%</text>
+<path d="M75 105h415" stroke="#dbe4ea"/>
+<text x="60" y="110" text-anchor="end" font-weight="400" fill="#486075" font-size="14">100%</text>
+<path d="M75 133.0h415" stroke="#486075" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="100,133.0 194,133.0 288,133.0 382,133.0 476,161.0" stroke="#a74417" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="100" cy="133.0" r="6" fill="#a74417" stroke="white" stroke-width="2"/>
+<rect x="68" y="102.0" width="64" height="20" fill="white" rx="4"/>
+<text x="100" y="117.0" text-anchor="middle" font-weight="700" fill="#a74417" font-size="15">87.5%</text>
+<text x="100" y="356" text-anchor="middle" font-weight="400" fill="#142e47" font-size="16">0</text>
+<circle cx="194" cy="133.0" r="6" fill="#a74417" stroke="white" stroke-width="2"/>
+<rect x="162" y="102.0" width="64" height="20" fill="white" rx="4"/>
+<text x="194" y="117.0" text-anchor="middle" font-weight="700" fill="#a74417" font-size="15">87.5%</text>
+<text x="194" y="356" text-anchor="middle" font-weight="400" fill="#142e47" font-size="16">8</text>
+<circle cx="288" cy="133.0" r="6" fill="#a74417" stroke="white" stroke-width="2"/>
+<rect x="256" y="102.0" width="64" height="20" fill="white" rx="4"/>
+<text x="288" y="117.0" text-anchor="middle" font-weight="700" fill="#a74417" font-size="15">87.5%</text>
+<text x="288" y="356" text-anchor="middle" font-weight="400" fill="#142e47" font-size="16">16</text>
+<circle cx="382" cy="133.0" r="6" fill="#a74417" stroke="white" stroke-width="2"/>
+<rect x="350" y="102.0" width="64" height="20" fill="white" rx="4"/>
+<text x="382" y="117.0" text-anchor="middle" font-weight="700" fill="#a74417" font-size="15">87.5%</text>
+<text x="382" y="356" text-anchor="middle" font-weight="400" fill="#142e47" font-size="16">24</text>
+<circle cx="476" cy="161.0" r="6" fill="#a74417" stroke="white" stroke-width="2"/>
+<rect x="444" y="130.0" width="64" height="20" fill="white" rx="4"/>
+<text x="476" y="145.0" text-anchor="middle" font-weight="700" fill="#a74417" font-size="15">75%</text>
+<text x="476" y="356" text-anchor="middle" font-weight="400" fill="#142e47" font-size="16">32</text>
+<text x="288" y="392" text-anchor="middle" font-weight="400" fill="#486075" font-size="16">K  /  W8 layers</text>
+<text x="550" y="38" text-anchor="start" font-weight="700" fill="#007566" font-size="23">Logic</text>
+<text x="550" y="65" text-anchor="start" font-weight="400" fill="#486075" font-size="16">8 questions</text>
+<path d="M845 33h36" stroke="#486075" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="890" y="38" text-anchor="start" font-weight="400" fill="#486075" font-size="16">FP16  87.5%</text>
+<path d="M595 329h415" stroke="#dbe4ea"/>
+<text x="580" y="334" text-anchor="end" font-weight="400" fill="#486075" font-size="14">0%</text>
+<path d="M595 273h415" stroke="#dbe4ea"/>
+<text x="580" y="278" text-anchor="end" font-weight="400" fill="#486075" font-size="14">25%</text>
+<path d="M595 217h415" stroke="#dbe4ea"/>
+<text x="580" y="222" text-anchor="end" font-weight="400" fill="#486075" font-size="14">50%</text>
+<path d="M595 161h415" stroke="#dbe4ea"/>
+<text x="580" y="166" text-anchor="end" font-weight="400" fill="#486075" font-size="14">75%</text>
+<path d="M595 105h415" stroke="#dbe4ea"/>
+<text x="580" y="110" text-anchor="end" font-weight="400" fill="#486075" font-size="14">100%</text>
+<path d="M595 133.0h415" stroke="#486075" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="620,189.0 714,161.0 808,189.0 902,189.0 996,133.0" stroke="#007566" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="620" cy="189.0" r="6" fill="#007566" stroke="white" stroke-width="2"/>
+<rect x="588" y="158.0" width="64" height="20" fill="white" rx="4"/>
+<text x="620" y="173.0" text-anchor="middle" font-weight="700" fill="#007566" font-size="15">62.5%</text>
+<text x="620" y="356" text-anchor="middle" font-weight="400" fill="#142e47" font-size="16">0</text>
+<circle cx="714" cy="161.0" r="6" fill="#007566" stroke="white" stroke-width="2"/>
+<rect x="682" y="130.0" width="64" height="20" fill="white" rx="4"/>
+<text x="714" y="145.0" text-anchor="middle" font-weight="700" fill="#007566" font-size="15">75%</text>
+<text x="714" y="356" text-anchor="middle" font-weight="400" fill="#142e47" font-size="16">8</text>
+<circle cx="808" cy="189.0" r="6" fill="#007566" stroke="white" stroke-width="2"/>
+<rect x="776" y="158.0" width="64" height="20" fill="white" rx="4"/>
+<text x="808" y="173.0" text-anchor="middle" font-weight="700" fill="#007566" font-size="15">62.5%</text>
+<text x="808" y="356" text-anchor="middle" font-weight="400" fill="#142e47" font-size="16">16</text>
+<circle cx="902" cy="189.0" r="6" fill="#007566" stroke="white" stroke-width="2"/>
+<rect x="870" y="201.0" width="64" height="20" fill="white" rx="4"/>
+<text x="902" y="216.0" text-anchor="middle" font-weight="700" fill="#007566" font-size="15">62.5%</text>
+<text x="902" y="356" text-anchor="middle" font-weight="400" fill="#142e47" font-size="16">24</text>
+<circle cx="996" cy="133.0" r="6" fill="#007566" stroke="white" stroke-width="2"/>
+<rect x="964" y="102.0" width="64" height="20" fill="white" rx="4"/>
+<text x="996" y="117.0" text-anchor="middle" font-weight="700" fill="#007566" font-size="15">87.5%</text>
+<text x="996" y="356" text-anchor="middle" font-weight="400" fill="#142e47" font-size="16">32</text>
+<text x="808" y="392" text-anchor="middle" font-weight="400" fill="#486075" font-size="16">K  /  W8 layers</text>
+</svg>

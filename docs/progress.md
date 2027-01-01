@@ -1,5 +1,27 @@
 # 本機進度
 
+## G05.3　固定 Shared 排名的 K-Sweep
+
+**2027-01-01 UTC 完成，等待 review。** [結果與逐題變化](g05-budget-sweep.md) · [彙總 JSON](g05-budget-sweep.json) · [生成、續跑及重算命令](../README.md#g053-共用排名-k-sweep)。基於 `df82426` 的本機變更。Python 3.11.18、torch 2.8.0+cu128、Transformers 4.57.3、CUDA 12.8。沿用 G04 模型、生成設定、開發題及 G04.2 current。只讀 G05.1 真實 Shared 排名，種子 20270103，未執行校正、完整開發集、驗證集或 Router。
+
+- Run `local/runs/g05-budget/`，設定摘要 `9059fdc8062676d46447ea220c4ccda089387e88af6bbaf1eafa7ccf263fe7c1`，outputs.jsonl SHA-256 為 `79b50d2c24a13505ebe1a0324a7c5db08e22362f24e653748aa14ad0aee2b438`。每套 Math 8 題、Logic 8 題，96/96 唯一組合。沿用通過完整核對的 W4、W8 共 32 筆，新增三個 TAQ 配置及 FP16 共 64 筆。未沿用合成 Mixed-16。
+- K=0、8、16、24、32 與 FP16 分別答對 12、13、12、12、13、14 題。五組 Oracle 任務與請求平均 K 均為 16。(24,8) 比 (16,16) 多一題，與統一 K=8 同分。只有 16 個來源，不選正式 K 或門檻。
+- GPU 0，單張 RTX 3090，新增載入至清理 590.11 秒，0.1639 卡時。峰值 allocated / reserved 為 15.054 / 15.195 GiB，退出後已用 1 MiB。第一次在 CPU 核對舊輸出時發現逐 token 重取詞表大小，109.251 秒中止，尚未載入模型。改為一次快取大小再逐 token 核對，成功命令 638.721 秒。含首次預檢的全程預留上限 0.2078 卡時。六套 284 題估計 2.36 卡時。
+- 原始分片重算五套量化配置共 1,120 組及 FP16 全部 291 張量相符。G04 manifest 和評分產物不變。用暫存副本各移除一筆 W8 和 TAQ-16，CPU 恢復 W8，確認只排入缺少的 TAQ-16 題號，在模型載入前攔下。不同種子拒絕續跑。完整 pytest **181 passed**。離線重算 JSON 和兩張 SVG 逐位元組一致，Ruff check、變更檔格式和 git diff --check 通過。
+
+複核只需 CPU，無需再執行生成。
+
+```bash
+export CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1
+.venv/bin/python -m taqclaw.budget_report --run local/runs/g05-budget --check-g05 --out local/review
+for file in g05-budget-sweep.json g05-budget-accuracy.svg g05-budget-oracle.svg; do
+  cmp "local/review/$file" "docs/$file"
+done
+.venv/bin/python -m pytest -q
+.venv/bin/ruff check src tests tools
+git diff --check
+```
+
 ## G05.2　多種子排名穩定性
 
 **2027-01-01 UTC 完成，等待 review。** [結果、設定與圖表](g05-stability.md) · [九份排名及逐層統計](g05-stability.json) · [重建命令](../README.md#g052-排名抽樣穩定性)。基於 `1eccd74` 加上本機變更。以 `calibrate --stability` 在 GPU 0 跑一次。固定 G05.1 的 16 題、題序、token ID、FP16 模型與環境。每題只做一次前向，三個抽樣種子共用輸入，CPU 完成九份排名與位置重播。

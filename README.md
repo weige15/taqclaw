@@ -196,3 +196,33 @@ cmp local/review/g05-stability.json docs/g05-stability.json
 CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 \
   local/inference/bin/python -m taqclaw calibrate --stability
 ```
+
+## G05.3 共用排名 K-Sweep
+
+[16 題結果與逐題變化](docs/g05-budget-sweep.md) · [彙總 JSON](docs/g05-budget-sweep.json) · [任務曲線](docs/g05-budget-accuracy.svg) · [Oracle 預算比較](docs/g05-budget-oracle.svg)
+
+固定 G05.1 的真實 Shared 排名，只改 W8 層數。預設 K 為 0、8、16、24、32，另跑未量化 FP16。五種 Oracle 配對只讀既有結果。公開 JSON 不含題幹、答案或生成文字。
+
+**只做 review** 時可直接用 CPU 檢查公開數字、題號配對與 SVG。手上有本機 run 和原題單時，再用第二條命令從逐題輸出重算 current 評分，無需 torch、模型或 GPU。
+
+```bash
+.venv/bin/python -m pytest -q tests/test_budget.py
+.venv/bin/python -m taqclaw.budget_report --run local/runs/g05-budget \
+  --out local/review --check-g05
+for file in g05-budget-sweep.json g05-budget-accuracy.svg g05-budget-oracle.svg; do
+  cmp "local/review/$file" "docs/$file"
+done
+```
+
+**生成或續跑** 使用 G04 模型環境、原始快取和指定的單卡。以下為本次命令。只在需要生成時執行，已有完整 run 可直接離線重算。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 local/inference/bin/python -m taqclaw.budget_sweep \
+  --questions local/runs/1f4d0c2e8d504c2e805731ac4916b852/g04.jsonl \
+  --ranking docs/g05-rankings.json --k 0 8 16 24 32 --fp16 \
+  --reuse-g04 runs/8e0f10fcfd53b1726a59ff3f --run local/runs/g05-budget
+```
+
+- 兩個 CLI 共用 `--questions`、`--ranking` 和 `--run`。題單接受 G02 development JSONL，預設固定 G04 題單。排名路徑可搬移，內容須符合 G05.1 原檔雜湊、Shared、種子 20270103 和真實標記。
+- `--k` 接受不重複的 0–32 整數。例 `--k 8 16 --no-fp16` 只建兩套，`--k --fp16` 只建參考。自訂題單請省略 `--reuse-g04`，自訂實驗重算時省略 `--check-g05`，各用獨立的 run 和輸出目錄。兩任務及五個 K 齊全才列 Oracle，另有 FP16 才輸出兩張圖。
+- `--reuse-g04` 僅核對並匯入 W4、W8。核對不符會停止，可記錄原因後省略此選項生成缺項。逐題原子寫入，續跑沿用原命令。設定、紀錄或權重證據不符時先保留原目錄查驗。請將 run 放在已忽略的 `local/` 下。

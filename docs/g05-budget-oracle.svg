@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 420" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#142e47" role="img">
+<title>Oracle macro accuracy at equal task-weighted K of 16</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="26" y="39" text-anchor="start" font-weight="700" fill="#142e47" font-size="22">Oracle  /  Mean K = 16</text>
+<text x="26" y="82" text-anchor="start" font-weight="400" fill="#486075" font-size="16">Math K / Logic K</text>
+<text x="844" y="82" text-anchor="end" font-weight="400" fill="#486075" font-size="16">Macro</text>
+<text x="1009" y="82" text-anchor="end" font-weight="400" fill="#486075" font-size="16">vs fixed (pp)</text>
+<rect x="530" y="24" width="16" height="16" fill="#a74417"/>
+<text x="554" y="38" text-anchor="start" font-weight="400" fill="#142e47" font-size="16">Math accuracy</text>
+<rect x="736" y="24" width="16" height="16" fill="#007566"/>
+<text x="760" y="38" text-anchor="start" font-weight="400" fill="#142e47" font-size="16">Logic accuracy</text>
+<text x="200" y="82" text-anchor="middle" font-weight="400" fill="#486075" font-size="14">0%</text>
+<text x="337" y="82" text-anchor="middle" font-weight="400" fill="#486075" font-size="14">25%</text>
+<text x="474" y="82" text-anchor="middle" font-weight="400" fill="#486075" font-size="14">50%</text>
+<text x="611" y="82" text-anchor="middle" font-weight="400" fill="#486075" font-size="14">75%</text>
+<text x="748" y="82" text-anchor="middle" font-weight="400" fill="#486075" font-size="14">100%</text>
+<text x="28" y="128" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">0 / 32</text>
+<rect x="200" y="106" width="548" height="32" fill="#edf1f4"/>
+<rect x="200" y="106" width="239.75" height="32" fill="#a74417"/>
+<text x="319.875" y="127" text-anchor="middle" font-weight="700" fill="white" font-size="15">87.5%</text>
+<rect x="439.75" y="106" width="239.75" height="32" fill="#007566"/>
+<text x="559.625" y="127" text-anchor="middle" font-weight="700" fill="white" font-size="15">87.5%</text>
+<text x="844" y="128" text-anchor="end" font-weight="700" fill="#142e47" font-size="16">87.5%</text>
+<text x="1009" y="128" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">+12.50</text>
+<text x="28" y="183" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">8 / 24</text>
+<rect x="200" y="161" width="548" height="32" fill="#edf1f4"/>
+<rect x="200" y="161" width="239.75" height="32" fill="#a74417"/>
+<text x="319.875" y="182" text-anchor="middle" font-weight="700" fill="white" font-size="15">87.5%</text>
+<rect x="439.75" y="161" width="171.25" height="32" fill="#007566"/>
+<text x="525.375" y="182" text-anchor="middle" font-weight="700" fill="white" font-size="15">62.5%</text>
+<text x="844" y="183" text-anchor="end" font-weight="700" fill="#142e47" font-size="16">75%</text>
+<text x="1009" y="183" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">+0.00</text>
+<rect x="12" y="207" width="1016" height="50" rx="7" fill="#e8f0fb"/>
+<text x="28" y="238" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">16 / 16</text>
+<text x="113" y="238" text-anchor="start" font-weight="400" fill="#486075" font-size="16">fixed</text>
+<rect x="200" y="216" width="548" height="32" fill="#edf1f4"/>
+<rect x="200" y="216" width="239.75" height="32" fill="#a74417"/>
+<text x="319.875" y="237" text-anchor="middle" font-weight="700" fill="white" font-size="15">87.5%</text>
+<rect x="439.75" y="216" width="171.25" height="32" fill="#007566"/>
+<text x="525.375" y="237" text-anchor="middle" font-weight="700" fill="white" font-size="15">62.5%</text>
+<text x="844" y="238" text-anchor="end" font-weight="700" fill="#142e47" font-size="16">75%</text>
+<text x="1009" y="238" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">—</text>
+<text x="28" y="293" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">24 / 8</text>
+<rect x="200" y="271" width="548" height="32" fill="#edf1f4"/>
+<rect x="200" y="271" width="239.75" height="32" fill="#a74417"/>
+<text x="319.875" y="292" text-anchor="middle" font-weight="700" fill="white" font-size="15">87.5%</text>
+<rect x="439.75" y="271" width="205.5" height="32" fill="#007566"/>
+<text x="542.5" y="292" text-anchor="middle" font-weight="700" fill="white" font-size="15">75%</text>
+<text x="844" y="293" text-anchor="end" font-weight="700" fill="#142e47" font-size="16">81.25%</text>
+<text x="1009" y="293" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">+6.25</text>
+<text x="28" y="348" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">32 / 0</text>
+<rect x="200" y="326" width="548" height="32" fill="#edf1f4"/>
+<rect x="200" y="326" width="205.5" height="32" fill="#a74417"/>
+<text x="302.75" y="347" text-anchor="middle" font-weight="700" fill="white" font-size="15">75%</text>
+<rect x="405.5" y="326" width="171.25" height="32" fill="#007566"/>
+<text x="491.125" y="347" text-anchor="middle" font-weight="700" fill="white" font-size="15">62.5%</text>
+<text x="844" y="348" text-anchor="end" font-weight="700" fill="#142e47" font-size="16">68.75%</text>
+<text x="1009" y="348" text-anchor="end" font-weight="400" fill="#142e47" font-size="16">-6.25</text>
+<text x="26" y="396" text-anchor="start" font-weight="400" fill="#486075" font-size="15">Each task contributes half its accuracy to the bar. Labels show task accuracy.</text>
+</svg>
