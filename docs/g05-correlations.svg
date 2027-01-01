@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 490" font-family="sans-serif">
+<title>Spearman ρ   /   32 layers   ·   seed suffix 03–05</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="30" fill="#17324a" font-size="20" text-anchor="start">Spearman ρ   /   32 layers   ·   seed suffix 03–05</text>
+<text x="110" y="111" fill="#17324a" font-size="14" text-anchor="end">Shared 03</text>
+<text x="169" y="71" fill="#17324a" font-size="14" text-anchor="middle">Shared 03</text>
+<rect x="125" y="86" width="87" height="40" rx="3" fill="#06505d"/><text x="168.5" y="111.0" fill="white" font-size="14" text-anchor="middle">1.000</text>
+<rect x="215" y="86" width="87" height="40" rx="3" fill="#326f7a"/><text x="258.5" y="111.0" fill="white" font-size="14" text-anchor="middle">0.817</text>
+<rect x="305" y="86" width="87" height="40" rx="3" fill="#5e8e97"/><text x="348.5" y="111.0" fill="white" font-size="14" text-anchor="middle">0.634</text>
+<rect x="395" y="86" width="87" height="40" rx="3" fill="#3b7680"/><text x="438.5" y="111.0" fill="white" font-size="14" text-anchor="middle">0.777</text>
+<rect x="485" y="86" width="87" height="40" rx="3" fill="#326f7a"/><text x="528.5" y="111.0" fill="white" font-size="14" text-anchor="middle">0.818</text>
+<rect x="575" y="86" width="87" height="40" rx="3" fill="#246571"/><text x="618.5" y="111.0" fill="white" font-size="14" text-anchor="middle">0.876</text>
+<rect x="665" y="86" width="87" height="40" rx="3" fill="#619099"/><text x="708.5" y="111.0" fill="white" font-size="14" text-anchor="middle">0.621</text>
+<rect x="755" y="86" width="87" height="40" rx="3" fill="#3b7680"/><text x="798.5" y="111.0" fill="white" font-size="14" text-anchor="middle">0.777</text>
+<rect x="845" y="86" width="87" height="40" rx="3" fill="#316e79"/><text x="888.5" y="111.0" fill="white" font-size="14" text-anchor="middle">0.822</text>
+<text x="110" y="154" fill="#17324a" font-size="14" text-anchor="end">Shared 04</text>
+<text x="259" y="71" fill="#17324a" font-size="14" text-anchor="middle">Shared 04</text>
+<rect x="125" y="129" width="87" height="40" rx="3" fill="#326f7a"/><text x="168.5" y="154.0" fill="white" font-size="14" text-anchor="middle">0.817</text>
+<rect x="215" y="129" width="87" height="40" rx="3" fill="#06505d"/><text x="258.5" y="154.0" fill="white" font-size="14" text-anchor="middle">1.000</text>
+<rect x="305" y="129" width="87" height="40" rx="3" fill="#749ea6"/><text x="348.5" y="154.0" fill="#112b40" font-size="14" text-anchor="middle">0.540</text>
+<rect x="395" y="129" width="87" height="40" rx="3" fill="#68959e"/><text x="438.5" y="154.0" fill="#112b40" font-size="14" text-anchor="middle">0.593</text>
+<rect x="485" y="129" width="87" height="40" rx="3" fill="#3a7580"/><text x="528.5" y="154.0" fill="white" font-size="14" text-anchor="middle">0.783</text>
+<rect x="575" y="129" width="87" height="40" rx="3" fill="#2a6975"/><text x="618.5" y="154.0" fill="white" font-size="14" text-anchor="middle">0.852</text>
+<rect x="665" y="129" width="87" height="40" rx="3" fill="#477e88"/><text x="708.5" y="154.0" fill="white" font-size="14" text-anchor="middle">0.727</text>
+<rect x="755" y="129" width="87" height="40" rx="3" fill="#427a85"/><text x="798.5" y="154.0" fill="white" font-size="14" text-anchor="middle">0.751</text>
+<rect x="845" y="129" width="87" height="40" rx="3" fill="#467e88"/><text x="888.5" y="154.0" fill="white" font-size="14" text-anchor="middle">0.732</text>
+<text x="110" y="197" fill="#17324a" font-size="14" text-anchor="end">Shared 05</text>
+<text x="349" y="71" fill="#17324a" font-size="14" text-anchor="middle">Shared 05</text>
+<rect x="125" y="172" width="87" height="40" rx="3" fill="#5e8e97"/><text x="168.5" y="197.0" fill="white" font-size="14" text-anchor="middle">0.634</text>
+<rect x="215" y="172" width="87" height="40" rx="3" fill="#749ea6"/><text x="258.5" y="197.0" fill="#112b40" font-size="14" text-anchor="middle">0.540</text>
+<rect x="305" y="172" width="87" height="40" rx="3" fill="#06505d"/><text x="348.5" y="197.0" fill="white" font-size="14" text-anchor="middle">1.000</text>
+<rect x="395" y="172" width="87" height="40" rx="3" fill="#7fa6ad"/><text x="438.5" y="197.0" fill="#112b40" font-size="14" text-anchor="middle">0.495</text>
+<rect x="485" y="172" width="87" height="40" rx="3" fill="#457c87"/><text x="528.5" y="197.0" fill="white" font-size="14" text-anchor="middle">0.739</text>
+<rect x="575" y="172" width="87" height="40" rx="3" fill="#5c8d96"/><text x="618.5" y="197.0" fill="white" font-size="14" text-anchor="middle">0.643</text>
+<rect x="665" y="172" width="87" height="40" rx="3" fill="#91b2b9"/><text x="708.5" y="197.0" fill="#112b40" font-size="14" text-anchor="middle">0.421</text>
+<rect x="755" y="172" width="87" height="40" rx="3" fill="#5c8d96"/><text x="798.5" y="197.0" fill="white" font-size="14" text-anchor="middle">0.641</text>
+<rect x="845" y="172" width="87" height="40" rx="3" fill="#477e88"/><text x="888.5" y="197.0" fill="white" font-size="14" text-anchor="middle">0.729</text>
+<text x="110" y="240" fill="#17324a" font-size="14" text-anchor="end">Math 03</text>
+<text x="439" y="71" fill="#17324a" font-size="14" text-anchor="middle">Math 03</text>
+<rect x="125" y="215" width="87" height="40" rx="3" fill="#3b7680"/><text x="168.5" y="240.0" fill="white" font-size="14" text-anchor="middle">0.777</text>
+<rect x="215" y="215" width="87" height="40" rx="3" fill="#68959e"/><text x="258.5" y="240.0" fill="#112b40" font-size="14" text-anchor="middle">0.593</text>
+<rect x="305" y="215" width="87" height="40" rx="3" fill="#7fa6ad"/><text x="348.5" y="240.0" fill="#112b40" font-size="14" text-anchor="middle">0.495</text>
+<rect x="395" y="215" width="87" height="40" rx="3" fill="#06505d"/><text x="438.5" y="240.0" fill="white" font-size="14" text-anchor="middle">1.000</text>
+<rect x="485" y="215" width="87" height="40" rx="3" fill="#4a808a"/><text x="528.5" y="240.0" fill="white" font-size="14" text-anchor="middle">0.718</text>
+<rect x="575" y="215" width="87" height="40" rx="3" fill="#588a93"/><text x="618.5" y="240.0" fill="white" font-size="14" text-anchor="middle">0.659</text>
+<rect x="665" y="215" width="87" height="40" rx="3" fill="#82a8af"/><text x="708.5" y="240.0" fill="#112b40" font-size="14" text-anchor="middle">0.485</text>
+<rect x="755" y="215" width="87" height="40" rx="3" fill="#427b85"/><text x="798.5" y="240.0" fill="white" font-size="14" text-anchor="middle">0.749</text>
+<rect x="845" y="215" width="87" height="40" rx="3" fill="#5a8b94"/><text x="888.5" y="240.0" fill="white" font-size="14" text-anchor="middle">0.651</text>
+<text x="110" y="283" fill="#17324a" font-size="14" text-anchor="end">Math 04</text>
+<text x="529" y="71" fill="#17324a" font-size="14" text-anchor="middle">Math 04</text>
+<rect x="125" y="258" width="87" height="40" rx="3" fill="#326f7a"/><text x="168.5" y="283.0" fill="white" font-size="14" text-anchor="middle">0.818</text>
+<rect x="215" y="258" width="87" height="40" rx="3" fill="#3a7580"/><text x="258.5" y="283.0" fill="white" font-size="14" text-anchor="middle">0.783</text>
+<rect x="305" y="258" width="87" height="40" rx="3" fill="#457c87"/><text x="348.5" y="283.0" fill="white" font-size="14" text-anchor="middle">0.739</text>
+<rect x="395" y="258" width="87" height="40" rx="3" fill="#4a808a"/><text x="438.5" y="283.0" fill="white" font-size="14" text-anchor="middle">0.718</text>
+<rect x="485" y="258" width="87" height="40" rx="3" fill="#06505d"/><text x="528.5" y="283.0" fill="white" font-size="14" text-anchor="middle">1.000</text>
+<rect x="575" y="258" width="87" height="40" rx="3" fill="#1f626e"/><text x="618.5" y="283.0" fill="white" font-size="14" text-anchor="middle">0.894</text>
+<rect x="665" y="258" width="87" height="40" rx="3" fill="#619099"/><text x="708.5" y="283.0" fill="white" font-size="14" text-anchor="middle">0.621</text>
+<rect x="755" y="258" width="87" height="40" rx="3" fill="#276773"/><text x="798.5" y="283.0" fill="white" font-size="14" text-anchor="middle">0.863</text>
+<rect x="845" y="258" width="87" height="40" rx="3" fill="#21636f"/><text x="888.5" y="283.0" fill="white" font-size="14" text-anchor="middle">0.888</text>
+<text x="110" y="326" fill="#17324a" font-size="14" text-anchor="end">Math 05</text>
+<text x="619" y="71" fill="#17324a" font-size="14" text-anchor="middle">Math 05</text>
+<rect x="125" y="301" width="87" height="40" rx="3" fill="#246571"/><text x="168.5" y="326.0" fill="white" font-size="14" text-anchor="middle">0.876</text>
+<rect x="215" y="301" width="87" height="40" rx="3" fill="#2a6975"/><text x="258.5" y="326.0" fill="white" font-size="14" text-anchor="middle">0.852</text>
+<rect x="305" y="301" width="87" height="40" rx="3" fill="#5c8d96"/><text x="348.5" y="326.0" fill="white" font-size="14" text-anchor="middle">0.643</text>
+<rect x="395" y="301" width="87" height="40" rx="3" fill="#588a93"/><text x="438.5" y="326.0" fill="white" font-size="14" text-anchor="middle">0.659</text>
+<rect x="485" y="301" width="87" height="40" rx="3" fill="#1f626e"/><text x="528.5" y="326.0" fill="white" font-size="14" text-anchor="middle">0.894</text>
+<rect x="575" y="301" width="87" height="40" rx="3" fill="#06505d"/><text x="618.5" y="326.0" fill="white" font-size="14" text-anchor="middle">1.000</text>
+<rect x="665" y="301" width="87" height="40" rx="3" fill="#50848e"/><text x="708.5" y="326.0" fill="white" font-size="14" text-anchor="middle">0.691</text>
+<rect x="755" y="301" width="87" height="40" rx="3" fill="#246571"/><text x="798.5" y="326.0" fill="white" font-size="14" text-anchor="middle">0.875</text>
+<rect x="845" y="301" width="87" height="40" rx="3" fill="#236570"/><text x="888.5" y="326.0" fill="white" font-size="14" text-anchor="middle">0.878</text>
+<text x="110" y="369" fill="#17324a" font-size="14" text-anchor="end">Logic 03</text>
+<text x="709" y="71" fill="#17324a" font-size="14" text-anchor="middle">Logic 03</text>
+<rect x="125" y="344" width="87" height="40" rx="3" fill="#619099"/><text x="168.5" y="369.0" fill="white" font-size="14" text-anchor="middle">0.621</text>
+<rect x="215" y="344" width="87" height="40" rx="3" fill="#477e88"/><text x="258.5" y="369.0" fill="white" font-size="14" text-anchor="middle">0.727</text>
+<rect x="305" y="344" width="87" height="40" rx="3" fill="#91b2b9"/><text x="348.5" y="369.0" fill="#112b40" font-size="14" text-anchor="middle">0.421</text>
+<rect x="395" y="344" width="87" height="40" rx="3" fill="#82a8af"/><text x="438.5" y="369.0" fill="#112b40" font-size="14" text-anchor="middle">0.485</text>
+<rect x="485" y="344" width="87" height="40" rx="3" fill="#619099"/><text x="528.5" y="369.0" fill="white" font-size="14" text-anchor="middle">0.621</text>
+<rect x="575" y="344" width="87" height="40" rx="3" fill="#50848e"/><text x="618.5" y="369.0" fill="white" font-size="14" text-anchor="middle">0.691</text>
+<rect x="665" y="344" width="87" height="40" rx="3" fill="#06505d"/><text x="708.5" y="369.0" fill="white" font-size="14" text-anchor="middle">1.000</text>
+<rect x="755" y="344" width="87" height="40" rx="3" fill="#4d828c"/><text x="798.5" y="369.0" fill="white" font-size="14" text-anchor="middle">0.704</text>
+<rect x="845" y="344" width="87" height="40" rx="3" fill="#69969f"/><text x="888.5" y="369.0" fill="#112b40" font-size="14" text-anchor="middle">0.587</text>
+<text x="110" y="412" fill="#17324a" font-size="14" text-anchor="end">Logic 04</text>
+<text x="799" y="71" fill="#17324a" font-size="14" text-anchor="middle">Logic 04</text>
+<rect x="125" y="387" width="87" height="40" rx="3" fill="#3b7680"/><text x="168.5" y="412.0" fill="white" font-size="14" text-anchor="middle">0.777</text>
+<rect x="215" y="387" width="87" height="40" rx="3" fill="#427a85"/><text x="258.5" y="412.0" fill="white" font-size="14" text-anchor="middle">0.751</text>
+<rect x="305" y="387" width="87" height="40" rx="3" fill="#5c8d96"/><text x="348.5" y="412.0" fill="white" font-size="14" text-anchor="middle">0.641</text>
+<rect x="395" y="387" width="87" height="40" rx="3" fill="#427b85"/><text x="438.5" y="412.0" fill="white" font-size="14" text-anchor="middle">0.749</text>
+<rect x="485" y="387" width="87" height="40" rx="3" fill="#276773"/><text x="528.5" y="412.0" fill="white" font-size="14" text-anchor="middle">0.863</text>
+<rect x="575" y="387" width="87" height="40" rx="3" fill="#246571"/><text x="618.5" y="412.0" fill="white" font-size="14" text-anchor="middle">0.875</text>
+<rect x="665" y="387" width="87" height="40" rx="3" fill="#4d828c"/><text x="708.5" y="412.0" fill="white" font-size="14" text-anchor="middle">0.704</text>
+<rect x="755" y="387" width="87" height="40" rx="3" fill="#06505d"/><text x="798.5" y="412.0" fill="white" font-size="14" text-anchor="middle">1.000</text>
+<rect x="845" y="387" width="87" height="40" rx="3" fill="#266772"/><text x="888.5" y="412.0" fill="white" font-size="14" text-anchor="middle">0.867</text>
+<text x="110" y="455" fill="#17324a" font-size="14" text-anchor="end">Logic 05</text>
+<text x="889" y="71" fill="#17324a" font-size="14" text-anchor="middle">Logic 05</text>
+<rect x="125" y="430" width="87" height="40" rx="3" fill="#316e79"/><text x="168.5" y="455.0" fill="white" font-size="14" text-anchor="middle">0.822</text>
+<rect x="215" y="430" width="87" height="40" rx="3" fill="#467e88"/><text x="258.5" y="455.0" fill="white" font-size="14" text-anchor="middle">0.732</text>
+<rect x="305" y="430" width="87" height="40" rx="3" fill="#477e88"/><text x="348.5" y="455.0" fill="white" font-size="14" text-anchor="middle">0.729</text>
+<rect x="395" y="430" width="87" height="40" rx="3" fill="#5a8b94"/><text x="438.5" y="455.0" fill="white" font-size="14" text-anchor="middle">0.651</text>
+<rect x="485" y="430" width="87" height="40" rx="3" fill="#21636f"/><text x="528.5" y="455.0" fill="white" font-size="14" text-anchor="middle">0.888</text>
+<rect x="575" y="430" width="87" height="40" rx="3" fill="#236570"/><text x="618.5" y="455.0" fill="white" font-size="14" text-anchor="middle">0.878</text>
+<rect x="665" y="430" width="87" height="40" rx="3" fill="#69969f"/><text x="708.5" y="455.0" fill="#112b40" font-size="14" text-anchor="middle">0.587</text>
+<rect x="755" y="430" width="87" height="40" rx="3" fill="#266772"/><text x="798.5" y="455.0" fill="white" font-size="14" text-anchor="middle">0.867</text>
+<rect x="845" y="430" width="87" height="40" rx="3" fill="#06505d"/><text x="888.5" y="455.0" fill="white" font-size="14" text-anchor="middle">1.000</text>
+</svg>

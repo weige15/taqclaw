@@ -156,10 +156,27 @@ def calibrate(
     shared: bool = True,
 ) -> dict:
     """Score shared and task rankings in one pass, preserving batch order."""
-    _validate_seed(seed)
+    return calibrate_many(
+        batches, seeds=(seed,), reservoir_size=reservoir_size, shared=shared
+    )[seed]
+
+
+@torch.no_grad()
+def calibrate_many(
+    batches: Iterable[Batch],
+    *,
+    seeds: Sequence[int],
+    reservoir_size: int = 256,
+    shared: bool = True,
+) -> dict[int, dict]:
+    """Stream once. Only reservoir sampling and final scoring vary by seed."""
+    for seed in seeds:
+        _validate_seed(seed)
+    if not seeds or len(set(seeds)) != len(seeds):
+        raise ValueError("需要非空且不重複的種子")
     if type(reservoir_size) is not int or reservoir_size < 1:
         raise ValueError("reservoir_size 必須是正整數")
-    runs: dict[str, _Calibration] = {}
+    runs: dict[str, dict[int, _Calibration]] = {}
     counts = Counter()
     width = None
     for batch in batches:
@@ -185,9 +202,11 @@ def calibrate(
         active = []
         for name in ("shared", batch.task) if shared else (batch.task,):
             if name not in runs:
-                runs[name] = _Calibration(seed, reservoir_size, d)
-            run = runs[name]
-            active.append(run)
+                runs[name] = {
+                    seed: _Calibration(seed, reservoir_size, d) for seed in seeds
+                }
+            active.extend(runs[name].values())
+        for run in active:
             run.tokens += n
         fingerprint = hashlib.sha256(f"{batch.task}:{b}:{n}:".encode())
         for i, layer in enumerate(batch.layers):
@@ -217,7 +236,10 @@ def calibrate(
         raise ValueError("需要至少一批校正資料")
     if shared and counts["Math"] != counts["Logic"]:
         raise ValueError("共用校正需要等量且非空的 Math 與 Logic")
-    return {name: run.report(name) for name, run in runs.items()}
+    return {
+        seed: {name: group[seed].report(name) for name, group in runs.items()}
+        for seed in seeds
+    }
 
 
 def simulate(seed: int = SEED) -> dict:

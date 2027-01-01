@@ -166,3 +166,33 @@ CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 \
 ```
 
 預設使用 [G02 主目錄](docs/progress.md) 的 `calibration.jsonl`。若檔案已搬移，可加 `--questions 路徑/calibration.jsonl`，程式會核對完整檔案雜湊。最後一行顯示 `local/runs/<run_id>/rank.json`。在該目錄執行 `sha256sum -c manifest.sha256` 核對排名、設定和抽樣清單。沒有 manifest 代表未完成，無法從中途恢復。此命令固定每任務 8 題，無生成或評分。
+
+## G05.2 排名抽樣穩定性
+
+[比較結果與三張圖](docs/g05-stability.md) · [九份排名及逐層統計 JSON](docs/g05-stability.json)。查閱結果只需公開檔案。例如用以下命令列出 Math 在 K=16 時，三個種子未一致決定精度的層號。
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+
+data = json.loads(Path("docs/g05-stability.json").read_text())
+freq = data["across_seeds"]["Math"]["layers"]["w8_frequency"]["16"]
+print([i for i, p in enumerate(freq) if 0 < p < 1])
+PY
+```
+
+若有本機 G05.2 run，可用 CPU 重建 JSON 與 SVG。輸出另存於指定目錄，無需模型。
+
+```bash
+run=local/runs/468a61e107a44a49954f3b533fdc2257
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 .venv/bin/python tools/calibration_stability.py "$run" local/review
+cmp local/review/g05-stability.json docs/g05-stability.json
+```
+
+只有需要重新取得模型輸出時才執行以下命令。沿用 G05.1 環境、指定的一張 RTX 3090、G02 校正池及本機 `local/runs/faf7bfb62ae4405596da568b4dfae32d/{sample,settings}.json`。程式會在載入權重前比對題序、各題 token 雜湊、模型及版本設定。三個種子共用 16 次前向，最後一行印出新 run 的 `rank.json` 路徑。用該檔案的父目錄替換上方 `run` 即可分析新結果。新 run 的 ID 與計時會不同。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 \
+  local/inference/bin/python -m taqclaw calibrate --stability
+```

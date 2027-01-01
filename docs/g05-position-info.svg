@@ -1,0 +1,366 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 416" font-family="sans-serif">
+<title>Information score   /   256 samples per pool</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="30" fill="#17324a" font-size="20" text-anchor="start">Information score   /   256 samples per pool</text>
+<text x="680" y="30" fill="#b73b21" font-size="14" text-anchor="middle">20270103</text>
+<text x="783" y="30" fill="#006e72" font-size="14" text-anchor="middle">20270104</text>
+<text x="886" y="30" fill="#5e48a2" font-size="14" text-anchor="middle">20270105</text>
+<text x="188" y="75" fill="#17324a" font-size="17" text-anchor="middle">Shared</text>
+<path d="M39 335h298" stroke="#dbe5e9"/>
+<text x="32" y="340" fill="#17324a" font-size="14" text-anchor="end">0</text>
+<path d="M39 295h298" stroke="#dbe5e9"/>
+<text x="32" y="300" fill="#17324a" font-size="14" text-anchor="end">1</text>
+<path d="M39 255h298" stroke="#dbe5e9"/>
+<text x="32" y="260" fill="#17324a" font-size="14" text-anchor="end">2</text>
+<path d="M39 215h298" stroke="#dbe5e9"/>
+<text x="32" y="220" fill="#17324a" font-size="14" text-anchor="end">3</text>
+<path d="M39 175h298" stroke="#dbe5e9"/>
+<text x="32" y="180" fill="#17324a" font-size="14" text-anchor="end">4</text>
+<path d="M39 135h298" stroke="#dbe5e9"/>
+<text x="32" y="140" fill="#17324a" font-size="14" text-anchor="end">5</text>
+<path d="M39 95h298" stroke="#dbe5e9"/>
+<text x="32" y="100" fill="#17324a" font-size="14" text-anchor="end">6</text>
+<text x="53.0" y="360" fill="#17324a" font-size="14" text-anchor="middle">0</text>
+<text x="91.57142857142857" y="360" fill="#17324a" font-size="14" text-anchor="middle">1</text>
+<text x="130.14285714285714" y="360" fill="#17324a" font-size="14" text-anchor="middle">2</text>
+<text x="168.71428571428572" y="360" fill="#17324a" font-size="14" text-anchor="middle">3</text>
+<text x="207.28571428571428" y="360" fill="#17324a" font-size="14" text-anchor="middle">4</text>
+<text x="245.85714285714286" y="360" fill="#17324a" font-size="14" text-anchor="middle">5</text>
+<text x="284.42857142857144" y="360" fill="#17324a" font-size="14" text-anchor="middle">6</text>
+<text x="323.0" y="360" fill="#17324a" font-size="14" text-anchor="middle">7</text>
+<circle cx="161.71" cy="245.46" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L0 · n=3 · H=2.2384</title></circle>
+<circle cx="123.14" cy="334.54" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L1 · n=2 · H=0.0114</title></circle>
+<circle cx="123.14" cy="334.12" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L2 · n=2 · H=0.0220</title></circle>
+<circle cx="161.71" cy="333.96" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L3 · n=3 · H=0.0259</title></circle>
+<circle cx="84.57" cy="330.95" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L4 · n=1 · H=0.1012</title></circle>
+<circle cx="84.57" cy="329.54" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L5 · n=1 · H=0.1365</title></circle>
+<circle cx="123.14" cy="331.33" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L6 · n=2 · H=0.0916</title></circle>
+<circle cx="84.57" cy="326.51" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L7 · n=1 · H=0.2122</title></circle>
+<circle cx="123.14" cy="329.93" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L8 · n=2 · H=0.1266</title></circle>
+<circle cx="238.86" cy="332.52" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L9 · n=5 · H=0.0620</title></circle>
+<circle cx="123.14" cy="328.81" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L10 · n=2 · H=0.1547</title></circle>
+<circle cx="200.29" cy="331.37" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L11 · n=4 · H=0.0907</title></circle>
+<circle cx="84.57" cy="321.60" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L12 · n=1 · H=0.3349</title></circle>
+<circle cx="123.14" cy="326.88" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L13 · n=2 · H=0.2030</title></circle>
+<circle cx="123.14" cy="326.22" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L14 · n=2 · H=0.2196</title></circle>
+<circle cx="200.29" cy="329.42" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L15 · n=4 · H=0.1396</title></circle>
+<circle cx="84.57" cy="314.15" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L16 · n=1 · H=0.5211</title></circle>
+<circle cx="84.57" cy="309.68" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L17 · n=1 · H=0.6330</title></circle>
+<circle cx="200.29" cy="325.67" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L18 · n=4 · H=0.2333</title></circle>
+<circle cx="123.14" cy="315.98" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L19 · n=2 · H=0.4756</title></circle>
+<circle cx="200.29" cy="322.92" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L20 · n=4 · H=0.3019</title></circle>
+<circle cx="123.14" cy="308.77" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L21 · n=2 · H=0.6557</title></circle>
+<circle cx="161.71" cy="313.24" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L22 · n=3 · H=0.5439</title></circle>
+<circle cx="123.14" cy="300.41" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L23 · n=2 · H=0.8646</title></circle>
+<circle cx="200.29" cy="312.94" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L24 · n=4 · H=0.5516</title></circle>
+<circle cx="123.14" cy="291.04" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L25 · n=2 · H=1.0990</title></circle>
+<circle cx="161.71" cy="297.61" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L26 · n=3 · H=0.9348</title></circle>
+<circle cx="123.14" cy="278.46" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L27 · n=2 · H=1.4136</title></circle>
+<circle cx="238.86" cy="301.36" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L28 · n=5 · H=0.8411</title></circle>
+<circle cx="238.86" cy="295.56" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L29 · n=5 · H=0.9859</title></circle>
+<circle cx="46.00" cy="153.27" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L30 · n=0 · H=4.5431</title></circle>
+<circle cx="123.14" cy="156.39" r="3.5" fill="#b73b21" fill-opacity=".65"><title>shared 20270103 · L31 · n=2 · H=4.4654</title></circle>
+<circle cx="207.29" cy="259.80" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L0 · n=4 · H=1.8801</title></circle>
+<circle cx="245.86" cy="334.81" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L1 · n=5 · H=0.0047</title></circle>
+<circle cx="91.57" cy="333.36" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L2 · n=1 · H=0.0411</title></circle>
+<circle cx="130.14" cy="333.52" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L3 · n=2 · H=0.0370</title></circle>
+<circle cx="168.71" cy="333.49" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L4 · n=3 · H=0.0379</title></circle>
+<circle cx="207.29" cy="333.44" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L5 · n=4 · H=0.0389</title></circle>
+<circle cx="168.71" cy="332.51" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L6 · n=3 · H=0.0623</title></circle>
+<circle cx="53.00" cy="150.38" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L7 · n=0 · H=4.6154</title></circle>
+<circle cx="130.14" cy="329.92" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L8 · n=2 · H=0.1271</title></circle>
+<circle cx="130.14" cy="329.35" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L9 · n=2 · H=0.1412</title></circle>
+<circle cx="245.86" cy="332.23" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L10 · n=5 · H=0.0693</title></circle>
+<circle cx="168.71" cy="330.35" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L11 · n=3 · H=0.1162</title></circle>
+<circle cx="168.71" cy="329.81" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L12 · n=3 · H=0.1298</title></circle>
+<circle cx="130.14" cy="326.82" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L13 · n=2 · H=0.2045</title></circle>
+<circle cx="168.71" cy="328.74" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L14 · n=3 · H=0.1566</title></circle>
+<circle cx="245.86" cy="330.46" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L15 · n=5 · H=0.1136</title></circle>
+<circle cx="91.57" cy="314.01" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L16 · n=1 · H=0.5246</title></circle>
+<circle cx="91.57" cy="309.67" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L17 · n=1 · H=0.6333</title></circle>
+<circle cx="130.14" cy="317.95" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L18 · n=2 · H=0.4264</title></circle>
+<circle cx="91.57" cy="301.56" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L19 · n=1 · H=0.8359</title></circle>
+<circle cx="130.14" cy="312.63" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L20 · n=2 · H=0.5594</title></circle>
+<circle cx="130.14" cy="308.44" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L21 · n=2 · H=0.6640</title></circle>
+<circle cx="168.71" cy="313.36" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L22 · n=3 · H=0.5410</title></circle>
+<circle cx="284.43" cy="320.67" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L23 · n=6 · H=0.3584</title></circle>
+<circle cx="130.14" cy="295.91" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L24 · n=2 · H=0.9773</title></circle>
+<circle cx="207.29" cy="309.02" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L25 · n=4 · H=0.6496</title></circle>
+<circle cx="168.71" cy="296.86" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L26 · n=3 · H=0.9536</title></circle>
+<circle cx="168.71" cy="292.66" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L27 · n=3 · H=1.0585</title></circle>
+<circle cx="207.29" cy="295.12" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L28 · n=4 · H=0.9969</title></circle>
+<circle cx="130.14" cy="259.90" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L29 · n=2 · H=1.8775</title></circle>
+<circle cx="91.57" cy="213.78" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L30 · n=1 · H=3.0306</title></circle>
+<circle cx="168.71" cy="155.04" r="3.5" fill="#006e72" fill-opacity=".65"><title>shared 20270104 · L31 · n=3 · H=4.4991</title></circle>
+<circle cx="175.71" cy="243.66" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L0 · n=3 · H=2.2836</title></circle>
+<circle cx="175.71" cy="334.68" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L1 · n=3 · H=0.0080</title></circle>
+<circle cx="98.57" cy="333.35" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L2 · n=1 · H=0.0413</title></circle>
+<circle cx="98.57" cy="332.18" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L3 · n=1 · H=0.0705</title></circle>
+<circle cx="98.57" cy="330.95" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L4 · n=1 · H=0.1012</title></circle>
+<circle cx="137.14" cy="332.09" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L5 · n=2 · H=0.0726</title></circle>
+<circle cx="60.00" cy="149.16" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L6 · n=0 · H=4.6460</title></circle>
+<circle cx="175.71" cy="331.77" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L7 · n=3 · H=0.0807</title></circle>
+<circle cx="98.57" cy="325.57" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L8 · n=1 · H=0.2358</title></circle>
+<circle cx="175.71" cy="331.04" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L9 · n=3 · H=0.0991</title></circle>
+<circle cx="175.71" cy="330.67" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L10 · n=3 · H=0.1082</title></circle>
+<circle cx="60.00" cy="149.88" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L11 · n=0 · H=4.6280</title></circle>
+<circle cx="175.71" cy="329.83" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L12 · n=3 · H=0.1293</title></circle>
+<circle cx="175.71" cy="329.32" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L13 · n=3 · H=0.1421</title></circle>
+<circle cx="98.57" cy="318.92" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L14 · n=1 · H=0.4020</title></circle>
+<circle cx="175.71" cy="328.06" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L15 · n=3 · H=0.1735</title></circle>
+<circle cx="98.57" cy="313.43" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L16 · n=1 · H=0.5392</title></circle>
+<circle cx="137.14" cy="320.48" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L17 · n=2 · H=0.3630</title></circle>
+<circle cx="137.14" cy="318.14" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L18 · n=2 · H=0.4215</title></circle>
+<circle cx="175.71" cy="321.48" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L19 · n=3 · H=0.3380</title></circle>
+<circle cx="98.57" cy="296.99" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L20 · n=1 · H=0.9504</title></circle>
+<circle cx="175.71" cy="316.40" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L21 · n=3 · H=0.4650</title></circle>
+<circle cx="137.14" cy="304.29" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L22 · n=2 · H=0.7677</title></circle>
+<circle cx="98.57" cy="278.47" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L23 · n=1 · H=1.4131</title></circle>
+<circle cx="137.14" cy="295.60" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L24 · n=2 · H=0.9851</title></circle>
+<circle cx="60.00" cy="151.74" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L25 · n=0 · H=4.5815</title></circle>
+<circle cx="214.29" cy="305.27" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L26 · n=4 · H=0.7433</title></circle>
+<circle cx="98.57" cy="248.24" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L27 · n=1 · H=2.1690</title></circle>
+<circle cx="214.29" cy="294.92" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L28 · n=4 · H=1.0019</title></circle>
+<circle cx="175.71" cy="277.58" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L29 · n=3 · H=1.4356</title></circle>
+<circle cx="137.14" cy="247.42" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L30 · n=2 · H=2.1894</title></circle>
+<circle cx="252.86" cy="157.45" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>shared 20270105 · L31 · n=5 · H=4.4388</title></circle>
+<text x="513" y="75" fill="#17324a" font-size="17" text-anchor="middle">Math</text>
+<path d="M364 335h298" stroke="#dbe5e9"/>
+<text x="357" y="340" fill="#17324a" font-size="14" text-anchor="end">0</text>
+<path d="M364 295h298" stroke="#dbe5e9"/>
+<text x="357" y="300" fill="#17324a" font-size="14" text-anchor="end">1</text>
+<path d="M364 255h298" stroke="#dbe5e9"/>
+<text x="357" y="260" fill="#17324a" font-size="14" text-anchor="end">2</text>
+<path d="M364 215h298" stroke="#dbe5e9"/>
+<text x="357" y="220" fill="#17324a" font-size="14" text-anchor="end">3</text>
+<path d="M364 175h298" stroke="#dbe5e9"/>
+<text x="357" y="180" fill="#17324a" font-size="14" text-anchor="end">4</text>
+<path d="M364 135h298" stroke="#dbe5e9"/>
+<text x="357" y="140" fill="#17324a" font-size="14" text-anchor="end">5</text>
+<path d="M364 95h298" stroke="#dbe5e9"/>
+<text x="357" y="100" fill="#17324a" font-size="14" text-anchor="end">6</text>
+<text x="378.0" y="360" fill="#17324a" font-size="14" text-anchor="middle">0</text>
+<text x="416.57142857142856" y="360" fill="#17324a" font-size="14" text-anchor="middle">1</text>
+<text x="455.1428571428571" y="360" fill="#17324a" font-size="14" text-anchor="middle">2</text>
+<text x="493.7142857142857" y="360" fill="#17324a" font-size="14" text-anchor="middle">3</text>
+<text x="532.2857142857142" y="360" fill="#17324a" font-size="14" text-anchor="middle">4</text>
+<text x="570.8571428571429" y="360" fill="#17324a" font-size="14" text-anchor="middle">5</text>
+<text x="609.4285714285714" y="360" fill="#17324a" font-size="14" text-anchor="middle">6</text>
+<text x="648.0" y="360" fill="#17324a" font-size="14" text-anchor="middle">7</text>
+<circle cx="448.14" cy="226.84" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L0 · n=2 · H=2.7039</title></circle>
+<circle cx="448.14" cy="334.57" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L1 · n=2 · H=0.0108</title></circle>
+<circle cx="409.57" cy="333.32" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L2 · n=1 · H=0.0421</title></circle>
+<circle cx="448.14" cy="333.55" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L3 · n=2 · H=0.0364</title></circle>
+<circle cx="448.14" cy="332.81" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L4 · n=2 · H=0.0548</title></circle>
+<circle cx="448.14" cy="332.04" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L5 · n=2 · H=0.0739</title></circle>
+<circle cx="486.71" cy="332.46" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L6 · n=3 · H=0.0635</title></circle>
+<circle cx="409.57" cy="326.63" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L7 · n=1 · H=0.2092</title></circle>
+<circle cx="563.86" cy="332.80" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L8 · n=5 · H=0.0550</title></circle>
+<circle cx="486.71" cy="331.12" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L9 · n=3 · H=0.0971</title></circle>
+<circle cx="371.00" cy="150.88" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L10 · n=0 · H=4.6030</title></circle>
+<circle cx="448.14" cy="328.41" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L11 · n=2 · H=0.1648</title></circle>
+<circle cx="371.00" cy="154.50" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L12 · n=0 · H=4.5126</title></circle>
+<circle cx="409.57" cy="320.53" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L13 · n=1 · H=0.3617</title></circle>
+<circle cx="448.14" cy="326.24" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L14 · n=2 · H=0.2189</title></circle>
+<circle cx="409.57" cy="316.91" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L15 · n=1 · H=0.4523</title></circle>
+<circle cx="409.57" cy="313.80" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L16 · n=1 · H=0.5301</title></circle>
+<circle cx="525.29" cy="327.23" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L17 · n=4 · H=0.1942</title></circle>
+<circle cx="448.14" cy="318.67" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L18 · n=2 · H=0.4083</title></circle>
+<circle cx="448.14" cy="316.40" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L19 · n=2 · H=0.4650</title></circle>
+<circle cx="448.14" cy="313.38" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L20 · n=2 · H=0.5405</title></circle>
+<circle cx="448.14" cy="309.29" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L21 · n=2 · H=0.6427</title></circle>
+<circle cx="486.71" cy="313.13" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L22 · n=3 · H=0.5468</title></circle>
+<circle cx="448.14" cy="300.12" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L23 · n=2 · H=0.8721</title></circle>
+<circle cx="602.43" cy="318.86" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L24 · n=6 · H=0.4036</title></circle>
+<circle cx="486.71" cy="303.21" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L25 · n=3 · H=0.7947</title></circle>
+<circle cx="448.14" cy="286.49" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L26 · n=2 · H=1.2128</title></circle>
+<circle cx="486.71" cy="292.57" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L27 · n=3 · H=1.0608</title></circle>
+<circle cx="525.29" cy="295.23" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L28 · n=4 · H=0.9942</title></circle>
+<circle cx="525.29" cy="288.67" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L29 · n=4 · H=1.1582</title></circle>
+<circle cx="409.57" cy="216.70" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L30 · n=1 · H=2.9574</title></circle>
+<circle cx="525.29" cy="160.86" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Math 20270103 · L31 · n=4 · H=4.3535</title></circle>
+<circle cx="455.14" cy="227.72" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L0 · n=2 · H=2.6820</title></circle>
+<circle cx="455.14" cy="334.56" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L1 · n=2 · H=0.0111</title></circle>
+<circle cx="493.71" cy="334.40" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L2 · n=3 · H=0.0151</title></circle>
+<circle cx="455.14" cy="333.57" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L3 · n=2 · H=0.0357</title></circle>
+<circle cx="455.14" cy="332.79" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L4 · n=2 · H=0.0552</title></circle>
+<circle cx="455.14" cy="332.14" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L5 · n=2 · H=0.0715</title></circle>
+<circle cx="455.14" cy="331.26" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L6 · n=2 · H=0.0934</title></circle>
+<circle cx="493.71" cy="331.85" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L7 · n=3 · H=0.0789</title></circle>
+<circle cx="455.14" cy="330.06" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L8 · n=2 · H=0.1236</title></circle>
+<circle cx="493.71" cy="331.19" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L9 · n=3 · H=0.0951</title></circle>
+<circle cx="493.71" cy="330.77" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L10 · n=3 · H=0.1057</title></circle>
+<circle cx="493.71" cy="330.50" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L11 · n=3 · H=0.1124</title></circle>
+<circle cx="532.29" cy="331.11" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L12 · n=4 · H=0.0973</title></circle>
+<circle cx="455.14" cy="327.05" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L13 · n=2 · H=0.1988</title></circle>
+<circle cx="570.86" cy="331.15" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L14 · n=5 · H=0.0964</title></circle>
+<circle cx="455.14" cy="325.14" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L15 · n=2 · H=0.2466</title></circle>
+<circle cx="493.71" cy="326.80" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L16 · n=3 · H=0.2049</title></circle>
+<circle cx="532.29" cy="327.19" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L17 · n=4 · H=0.1953</title></circle>
+<circle cx="493.71" cy="323.25" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L18 · n=3 · H=0.2937</title></circle>
+<circle cx="532.29" cy="324.87" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L19 · n=4 · H=0.2532</title></circle>
+<circle cx="493.71" cy="319.71" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L20 · n=3 · H=0.3823</title></circle>
+<circle cx="493.71" cy="316.59" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L21 · n=3 · H=0.4601</title></circle>
+<circle cx="532.29" cy="317.91" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L22 · n=4 · H=0.4272</title></circle>
+<circle cx="493.71" cy="310.54" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L23 · n=3 · H=0.6116</title></circle>
+<circle cx="416.57" cy="272.83" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L24 · n=1 · H=1.5542</title></circle>
+<circle cx="570.86" cy="314.12" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L25 · n=5 · H=0.5221</title></circle>
+<circle cx="455.14" cy="285.21" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L26 · n=2 · H=1.2448</title></circle>
+<circle cx="493.71" cy="293.56" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L27 · n=3 · H=1.0361</title></circle>
+<circle cx="416.57" cy="239.37" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L28 · n=1 · H=2.3909</title></circle>
+<circle cx="493.71" cy="279.13" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L29 · n=3 · H=1.3967</title></circle>
+<circle cx="570.86" cy="286.54" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L30 · n=5 · H=1.2115</title></circle>
+<circle cx="416.57" cy="159.57" r="3.5" fill="#006e72" fill-opacity=".65"><title>Math 20270104 · L31 · n=1 · H=4.3858</title></circle>
+<circle cx="462.14" cy="226.09" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L0 · n=2 · H=2.7228</title></circle>
+<circle cx="500.71" cy="334.69" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L1 · n=3 · H=0.0078</title></circle>
+<circle cx="462.14" cy="334.13" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L2 · n=2 · H=0.0218</title></circle>
+<circle cx="500.71" cy="333.95" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L3 · n=3 · H=0.0262</title></circle>
+<circle cx="462.14" cy="332.77" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L4 · n=2 · H=0.0557</title></circle>
+<circle cx="423.57" cy="329.62" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L5 · n=1 · H=0.1346</title></circle>
+<circle cx="539.29" cy="332.98" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L6 · n=4 · H=0.0506</title></circle>
+<circle cx="423.57" cy="326.57" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L7 · n=1 · H=0.2107</title></circle>
+<circle cx="462.14" cy="329.97" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L8 · n=2 · H=0.1259</title></circle>
+<circle cx="500.71" cy="331.15" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L9 · n=3 · H=0.0963</title></circle>
+<circle cx="655.00" cy="333.04" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L10 · n=7 · H=0.0491</title></circle>
+<circle cx="462.14" cy="328.41" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L11 · n=2 · H=0.1648</title></circle>
+<circle cx="462.14" cy="327.81" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L12 · n=2 · H=0.1798</title></circle>
+<circle cx="462.14" cy="327.04" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L13 · n=2 · H=0.1990</title></circle>
+<circle cx="462.14" cy="326.27" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L14 · n=2 · H=0.2183</title></circle>
+<circle cx="462.14" cy="324.71" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L15 · n=2 · H=0.2572</title></circle>
+<circle cx="462.14" cy="323.54" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L16 · n=2 · H=0.2865</title></circle>
+<circle cx="423.57" cy="309.87" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L17 · n=1 · H=0.6282</title></circle>
+<circle cx="500.71" cy="323.21" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L18 · n=3 · H=0.2949</title></circle>
+<circle cx="423.57" cy="301.94" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L19 · n=1 · H=0.8266</title></circle>
+<circle cx="500.71" cy="319.74" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L20 · n=3 · H=0.3816</title></circle>
+<circle cx="423.57" cy="290.77" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L21 · n=1 · H=1.1056</title></circle>
+<circle cx="385.00" cy="156.48" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L22 · n=0 · H=4.4631</title></circle>
+<circle cx="462.14" cy="300.68" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L23 · n=2 · H=0.8581</title></circle>
+<circle cx="423.57" cy="273.09" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L24 · n=1 · H=1.5479</title></circle>
+<circle cx="500.71" cy="303.09" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L25 · n=3 · H=0.7977</title></circle>
+<circle cx="423.57" cy="258.10" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L26 · n=1 · H=1.9224</title></circle>
+<circle cx="500.71" cy="293.43" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L27 · n=3 · H=1.0392</title></circle>
+<circle cx="539.29" cy="295.44" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L28 · n=4 · H=0.9889</title></circle>
+<circle cx="423.57" cy="230.28" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L29 · n=1 · H=2.6180</title></circle>
+<circle cx="539.29" cy="277.41" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L30 · n=4 · H=1.4397</title></circle>
+<circle cx="423.57" cy="161.37" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Math 20270105 · L31 · n=1 · H=4.3407</title></circle>
+<text x="838" y="75" fill="#17324a" font-size="17" text-anchor="middle">Logic</text>
+<path d="M689 335h298" stroke="#dbe5e9"/>
+<text x="682" y="340" fill="#17324a" font-size="14" text-anchor="end">0</text>
+<path d="M689 295h298" stroke="#dbe5e9"/>
+<text x="682" y="300" fill="#17324a" font-size="14" text-anchor="end">1</text>
+<path d="M689 255h298" stroke="#dbe5e9"/>
+<text x="682" y="260" fill="#17324a" font-size="14" text-anchor="end">2</text>
+<path d="M689 215h298" stroke="#dbe5e9"/>
+<text x="682" y="220" fill="#17324a" font-size="14" text-anchor="end">3</text>
+<path d="M689 175h298" stroke="#dbe5e9"/>
+<text x="682" y="180" fill="#17324a" font-size="14" text-anchor="end">4</text>
+<path d="M689 135h298" stroke="#dbe5e9"/>
+<text x="682" y="140" fill="#17324a" font-size="14" text-anchor="end">5</text>
+<path d="M689 95h298" stroke="#dbe5e9"/>
+<text x="682" y="100" fill="#17324a" font-size="14" text-anchor="end">6</text>
+<text x="703.0" y="360" fill="#17324a" font-size="14" text-anchor="middle">0</text>
+<text x="741.5714285714286" y="360" fill="#17324a" font-size="14" text-anchor="middle">1</text>
+<text x="780.1428571428571" y="360" fill="#17324a" font-size="14" text-anchor="middle">2</text>
+<text x="818.7142857142857" y="360" fill="#17324a" font-size="14" text-anchor="middle">3</text>
+<text x="857.2857142857142" y="360" fill="#17324a" font-size="14" text-anchor="middle">4</text>
+<text x="895.8571428571429" y="360" fill="#17324a" font-size="14" text-anchor="middle">5</text>
+<text x="934.4285714285714" y="360" fill="#17324a" font-size="14" text-anchor="middle">6</text>
+<text x="973.0" y="360" fill="#17324a" font-size="14" text-anchor="middle">7</text>
+<circle cx="734.57" cy="201.58" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L0 · n=1 · H=3.3356</title></circle>
+<circle cx="811.71" cy="334.70" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L1 · n=3 · H=0.0076</title></circle>
+<circle cx="850.29" cy="334.53" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L2 · n=4 · H=0.0116</title></circle>
+<circle cx="696.00" cy="154.96" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L3 · n=0 · H=4.5011</title></circle>
+<circle cx="850.29" cy="333.88" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L4 · n=4 · H=0.0279</title></circle>
+<circle cx="773.14" cy="332.24" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L5 · n=2 · H=0.0691</title></circle>
+<circle cx="773.14" cy="331.50" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L6 · n=2 · H=0.0874</title></circle>
+<circle cx="696.00" cy="153.60" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L7 · n=0 · H=4.5350</title></circle>
+<circle cx="811.71" cy="331.62" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L8 · n=3 · H=0.0844</title></circle>
+<circle cx="734.57" cy="324.70" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L9 · n=1 · H=0.2575</title></circle>
+<circle cx="811.71" cy="330.74" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L10 · n=3 · H=0.1065</title></circle>
+<circle cx="927.43" cy="332.53" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L11 · n=6 · H=0.0617</title></circle>
+<circle cx="734.57" cy="321.79" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L12 · n=1 · H=0.3303</title></circle>
+<circle cx="850.29" cy="330.74" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L13 · n=4 · H=0.1065</title></circle>
+<circle cx="811.71" cy="328.73" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L14 · n=3 · H=0.1568</title></circle>
+<circle cx="773.14" cy="324.94" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L15 · n=2 · H=0.2516</title></circle>
+<circle cx="773.14" cy="322.94" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L16 · n=2 · H=0.3014</title></circle>
+<circle cx="773.14" cy="320.90" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L17 · n=2 · H=0.3525</title></circle>
+<circle cx="773.14" cy="317.98" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L18 · n=2 · H=0.4256</title></circle>
+<circle cx="734.57" cy="301.83" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L19 · n=1 · H=0.8292</title></circle>
+<circle cx="773.14" cy="313.01" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L20 · n=2 · H=0.5499</title></circle>
+<circle cx="811.71" cy="316.02" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L21 · n=3 · H=0.4745</title></circle>
+<circle cx="734.57" cy="285.08" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L22 · n=1 · H=1.2480</title></circle>
+<circle cx="696.00" cy="158.86" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L23 · n=0 · H=4.4034</title></circle>
+<circle cx="696.00" cy="158.30" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L24 · n=0 · H=4.4175</title></circle>
+<circle cx="850.29" cy="309.50" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L25 · n=4 · H=0.6375</title></circle>
+<circle cx="927.43" cy="314.26" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L26 · n=6 · H=0.5185</title></circle>
+<circle cx="888.86" cy="306.73" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L27 · n=5 · H=0.7068</title></circle>
+<circle cx="773.14" cy="271.24" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L28 · n=2 · H=1.5941</title></circle>
+<circle cx="811.71" cy="278.79" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L29 · n=3 · H=1.4053</title></circle>
+<circle cx="850.29" cy="278.11" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L30 · n=4 · H=1.4224</title></circle>
+<circle cx="734.57" cy="161.85" r="3.5" fill="#b73b21" fill-opacity=".65"><title>Logic 20270103 · L31 · n=1 · H=4.3287</title></circle>
+<circle cx="818.71" cy="246.70" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L0 · n=3 · H=2.2074</title></circle>
+<circle cx="780.14" cy="334.56" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L1 · n=2 · H=0.0109</title></circle>
+<circle cx="780.14" cy="334.18" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L2 · n=2 · H=0.0206</title></circle>
+<circle cx="818.71" cy="334.00" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L3 · n=3 · H=0.0251</title></circle>
+<circle cx="741.57" cy="331.12" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L4 · n=1 · H=0.0969</title></circle>
+<circle cx="741.57" cy="329.78" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L5 · n=1 · H=0.1305</title></circle>
+<circle cx="857.29" cy="333.10" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L6 · n=4 · H=0.0474</title></circle>
+<circle cx="741.57" cy="326.76" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L7 · n=1 · H=0.2060</title></circle>
+<circle cx="857.29" cy="332.34" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L8 · n=4 · H=0.0665</title></circle>
+<circle cx="741.57" cy="324.82" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L9 · n=1 · H=0.2545</title></circle>
+<circle cx="780.14" cy="328.83" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L10 · n=2 · H=0.1544</title></circle>
+<circle cx="780.14" cy="328.30" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L11 · n=2 · H=0.1674</title></circle>
+<circle cx="741.57" cy="321.49" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L12 · n=1 · H=0.3377</title></circle>
+<circle cx="857.29" cy="330.70" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L13 · n=4 · H=0.1075</title></circle>
+<circle cx="857.29" cy="330.22" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L14 · n=4 · H=0.1195</title></circle>
+<circle cx="741.57" cy="317.01" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L15 · n=1 · H=0.4498</title></circle>
+<circle cx="741.57" cy="314.73" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L16 · n=1 · H=0.5067</title></circle>
+<circle cx="818.71" cy="325.11" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L17 · n=3 · H=0.2473</title></circle>
+<circle cx="741.57" cy="305.91" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L18 · n=1 · H=0.7272</title></circle>
+<circle cx="818.71" cy="321.54" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L19 · n=3 · H=0.3365</title></circle>
+<circle cx="703.00" cy="153.22" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L20 · n=0 · H=4.5445</title></circle>
+<circle cx="780.14" cy="309.49" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L21 · n=2 · H=0.6377</title></circle>
+<circle cx="741.57" cy="285.15" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L22 · n=1 · H=1.2463</title></circle>
+<circle cx="780.14" cy="301.57" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L23 · n=2 · H=0.8357</title></circle>
+<circle cx="780.14" cy="296.54" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L24 · n=2 · H=0.9616</title></circle>
+<circle cx="818.71" cy="302.90" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L25 · n=3 · H=0.8024</title></circle>
+<circle cx="818.71" cy="298.31" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L26 · n=3 · H=0.9173</title></circle>
+<circle cx="895.86" cy="306.57" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L27 · n=5 · H=0.7106</title></circle>
+<circle cx="857.29" cy="296.20" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L28 · n=4 · H=0.9700</title></circle>
+<circle cx="780.14" cy="263.41" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L29 · n=2 · H=1.7899</title></circle>
+<circle cx="818.71" cy="266.04" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L30 · n=3 · H=1.7241</title></circle>
+<circle cx="780.14" cy="161.02" r="3.5" fill="#006e72" fill-opacity=".65"><title>Logic 20270104 · L31 · n=2 · H=4.3495</title></circle>
+<circle cx="825.71" cy="243.53" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L0 · n=3 · H=2.2867</title></circle>
+<circle cx="825.71" cy="334.70" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L1 · n=3 · H=0.0075</title></circle>
+<circle cx="787.14" cy="334.15" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L2 · n=2 · H=0.0211</title></circle>
+<circle cx="787.14" cy="333.60" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L3 · n=2 · H=0.0349</title></circle>
+<circle cx="787.14" cy="332.84" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L4 · n=2 · H=0.0540</title></circle>
+<circle cx="748.57" cy="329.87" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L5 · n=1 · H=0.1283</title></circle>
+<circle cx="787.14" cy="331.47" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L6 · n=2 · H=0.0883</title></circle>
+<circle cx="864.29" cy="332.60" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L7 · n=4 · H=0.0601</title></circle>
+<circle cx="864.29" cy="332.34" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L8 · n=4 · H=0.0665</title></circle>
+<circle cx="864.29" cy="331.97" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L9 · n=4 · H=0.0758</title></circle>
+<circle cx="902.86" cy="332.28" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L10 · n=5 · H=0.0680</title></circle>
+<circle cx="825.71" cy="330.25" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L11 · n=3 · H=0.1187</title></circle>
+<circle cx="787.14" cy="327.65" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L12 · n=2 · H=0.1838</title></circle>
+<circle cx="787.14" cy="327.03" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L13 · n=2 · H=0.1992</title></circle>
+<circle cx="787.14" cy="326.25" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L14 · n=2 · H=0.2188</title></circle>
+<circle cx="825.71" cy="328.16" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L15 · n=3 · H=0.1711</title></circle>
+<circle cx="787.14" cy="323.25" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L16 · n=2 · H=0.2937</title></circle>
+<circle cx="825.71" cy="324.86" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L17 · n=3 · H=0.2535</title></circle>
+<circle cx="710.00" cy="156.29" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L18 · n=0 · H=4.4676</title></circle>
+<circle cx="864.29" cy="324.54" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L19 · n=4 · H=0.2616</title></circle>
+<circle cx="825.71" cy="319.19" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L20 · n=3 · H=0.3953</title></circle>
+<circle cx="902.86" cy="322.58" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L21 · n=5 · H=0.3105</title></circle>
+<circle cx="787.14" cy="304.76" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L22 · n=2 · H=0.7560</title></circle>
+<circle cx="864.29" cy="315.44" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L23 · n=4 · H=0.4890</title></circle>
+<circle cx="710.00" cy="157.72" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L24 · n=0 · H=4.4319</title></circle>
+<circle cx="748.57" cy="264.82" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L25 · n=1 · H=1.7545</title></circle>
+<circle cx="787.14" cy="286.23" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L26 · n=2 · H=1.2193</title></circle>
+<circle cx="825.71" cy="293.83" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L27 · n=3 · H=1.0293</title></circle>
+<circle cx="864.29" cy="295.73" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L28 · n=4 · H=0.9818</title></circle>
+<circle cx="825.71" cy="279.79" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L29 · n=3 · H=1.3802</title></circle>
+<circle cx="864.29" cy="278.39" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L30 · n=4 · H=1.4152</title></circle>
+<circle cx="748.57" cy="159.90" r="3.5" fill="#5e48a2" fill-opacity=".65"><title>Logic 20270105 · L31 · n=1 · H=4.3774</title></circle>
+<text x="500" y="396" fill="#17324a" font-size="14" text-anchor="middle">Retained position 0 tokens per layer   ·   horizontal offset by seed</text>
+</svg>

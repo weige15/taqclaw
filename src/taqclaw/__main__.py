@@ -42,12 +42,17 @@ def main() -> None:
     calibration.add_argument(
         "--questions", type=Path, help="G02 calibration.jsonl（核對 SHA-256）"
     )
+    calibration.add_argument(
+        "--stability",
+        action="store_true",
+        help="核對 G05.1 並共用 16 次前向計算三個固定種子",
+    )
     args = parser.parse_args()
     if args.command == "calibrate":
         try:
             from .calibration import execute
 
-            print(execute(args.questions))
+            print(execute(args.questions, stability=args.stability))
         except ImportError as error:
             calibration.error(f"{error}，請安裝 model 選用依賴")
         except (OSError, ValueError) as error:

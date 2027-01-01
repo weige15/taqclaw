@@ -1,4 +1,4 @@
-"""Single-pass G05.1 calibration on the pinned G02 pool."""
+"""Single-pass G05 calibration on the pinned G02 pool."""
 
 import gc
 import json
@@ -12,11 +12,13 @@ from uuid import uuid4
 
 import torch
 
-from .taq import LAYERS, SEED, Batch, allocate_bits, calibrate
+from .taq import LAYERS, SEED, Batch, allocate_bits, calibrate, calibrate_many
 from .verification import digest, file_hash, write_atomic, write_json
 
 POOL = Path("local/runs/1f4d0c2e8d504c2e805731ac4916b852/calibration.jsonl")
 POOL_HASH = "511e40f8a562736cd97157fdb7b8984970c967e994668b4931395636893b9b34"
+REFERENCE = Path("local/runs/faf7bfb62ae4405596da568b4dfae32d")
+RANKING_SEEDS = (20270103, 20270104, 20270105)
 SAMPLE_SEED = 20270105
 BUDGETS = (8, 16, 24)
 # G03 rank.json (9d5f2fc3...), shared order used for G04 Mixed-16.
@@ -169,6 +171,8 @@ def batches(inputs, timing):
     torch.cuda.empty_cache()
     torch.cuda.synchronize()
     timing["remaining_allocated_bytes"] = torch.cuda.memory_allocated()
+    timing["remaining_reserved_bytes"] = torch.cuda.memory_reserved()
+    timing["free_bytes"], timing["total_bytes"] = torch.cuda.mem_get_info()
     timing["model_resident_s"] = perf_counter() - start
     print("Computing CPU rankings", flush=True)
     timing["report_start"] = perf_counter()
@@ -223,8 +227,28 @@ def summarize(reports, manifest):
     }
 
 
+def verify_reference(manifest, settings):
+    sample_path = REFERENCE / "sample.json"
+    if (
+        file_hash(sample_path)
+        != "8cd7fbae6ebfdb7cd727dfdf83474562c66603068d35eb9f1f582f12b461430e"
+        or manifest != json.loads(sample_path.read_bytes())
+    ):
+        raise ValueError("G05.1 題序、有效長度或 token ID 摘要不符")
+    previous = REFERENCE / "settings.json"
+    if (
+        file_hash(previous)
+        != "a834c5fda801fcc28286dcb1d2d35ad455482755e7b1cac94bbcb6a10b15f7c6"
+    ):
+        raise ValueError("G05.1 設定檔雜湊不符")
+    for key, value in json.loads(previous.read_bytes()).items():
+        if key != "code" and settings[key] != value:
+            raise ValueError(f"G05.1 設定不符 {key}")
+
+
 @torch.inference_mode()
-def execute(path=None):
+def execute(path=None, *, stability=False):
+    start = perf_counter()
     import transformers
 
     from .inference import MODEL, REVISION
@@ -281,15 +305,44 @@ def execute(path=None):
             for n in ("calibration.py", "taq.py", "inference.py", "verification.py")
         },
     }
+    if stability:
+        verify_reference(manifest, settings)
+        settings.pop("ranking_seed")
+        settings["ranking_seeds"] = list(RANKING_SEEDS)
     run = Path("local/runs") / uuid4().hex
     run.mkdir(parents=True)
     print(run, flush=True)
     write_json(run / "sample.json", manifest)
     write_json(run / "settings.json", settings)
     timing = {"forward_s": [], "accumulate_s": 0.0, "transfer_s": 0.0}
-    reports = calibrate(batches(inputs, timing), seed=SEED)
+    stream = batches(inputs, timing)
+    if stability:
+        reports = calibrate_many(stream, seeds=RANKING_SEEDS)
+    else:
+        reports = calibrate(stream, seed=SEED)
     timing["report_s"] = perf_counter() - timing.pop("report_start")
-    result = summarize(reports, manifest)
+    if stability:
+        import resource
+
+        timing["peak_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        timing["elapsed_s"] = perf_counter() - start
+        if len(timing["forward_s"]) != 16:
+            raise ValueError("需要 16 次 forward")
+        rankings = {
+            str(seed): summarize(group, manifest)["rankings"]
+            for seed, group in reports.items()
+        }
+        for group in rankings.values():
+            for scope, report in group.items():
+                reference = rankings[str(SEED)][scope]
+                if any(
+                    report[key] != reference[key]
+                    for key in ("input_sha256", "stability")
+                ):
+                    raise ValueError(f"{scope} 跨種子輸入或 Stability 不一致")
+        result = {"simulation": False, "rankings": rankings}
+    else:
+        result = summarize(reports, manifest)
     result.update(
         run_id=run.name,
         settings_sha256=digest(settings),

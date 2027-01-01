@@ -183,3 +183,36 @@ def test_mask_matches_explicit_compaction():
     assert out == calibrate(pair(compact))
     assert out["shared"]["valid_tokens"] == 8
     assert out["Math"]["valid_tokens"] == out["Logic"]["valid_tokens"] == 4
+
+
+def test_independent_reservoirs():
+    from taqclaw.taq import calibrate_many
+
+    # Exercise randperm, replacement, masks, and both task-specific streams.
+    gen = torch.Generator().manual_seed(123)
+    mask = torch.arange(160).reshape(1, -1) % 10 != 0
+    batches = [
+        Batch(task, torch.randn(32, 1, 160, 4, generator=gen), mask)
+        for task in ("Logic", "Math") * 3
+    ]
+    seeds = (20270103, 20270104, 20270105)
+    python_state = random.getstate()
+    torch_state = torch.get_rng_state()
+    results = calibrate_many(iter(batches), seeds=seeds)
+    assert results == calibrate_many(iter(batches), seeds=seeds[::-1])
+    assert results == {s: calibrate(batches, seed=s) for s in seeds}
+    assert random.getstate() == python_state
+    assert torch.equal(torch.get_rng_state(), torch_state)
+    for scope in ("shared", "Logic", "Math"):
+        reports = [group[scope] for group in results.values()]
+        assert len({tuple(r["info"]) for r in reports}) == 3
+        assert len({tuple(r["stability"]) for r in reports}) == 1
+        assert len({r["input_sha256"] for r in reports}) == 1
+
+
+@pytest.mark.parametrize("seeds", [(), (1, 1), (0, -1), (1, True)])
+def test_invalid_seeds(seeds):
+    from taqclaw.taq import calibrate_many
+
+    with pytest.raises(ValueError, match="種子|seed"):
+        calibrate_many([], seeds=seeds)

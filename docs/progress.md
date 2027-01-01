@@ -1,5 +1,30 @@
 # 本機進度
 
+## G05.2　多種子排名穩定性
+
+**2027-01-01 UTC 完成，等待 review。** [結果、設定與圖表](g05-stability.md) · [九份排名及逐層統計](g05-stability.json) · [重建命令](../README.md#g052-排名抽樣穩定性)。基於 `1eccd74` 加上本機變更。以 `calibrate --stability` 在 GPU 0 跑一次。固定 G05.1 的 16 題、題序、token ID、FP16 模型與環境。每題只做一次前向，三個抽樣種子共用輸入，CPU 完成九份排名與位置重播。
+
+- Run `local/runs/468a61e107a44a49954f3b533fdc2257/`。rank.json SHA-256 為 `7c774caa1c0e705d48e844408aa7911a84af2d74d1a44accc1abca534667966c`。20270103 完整重現三份原始報告。九份均為 32 層，所有分數有限，同範圍跨種子 Stability 和輸入摘要相同。K=8、16、24 的 27 個 bit_map 均通過。
+- Math 與 Logic 在 K=16 平均換 2.33 個 W8 位置，兩任務內跨種子平均換 2.83 個。未見任務差異穩定較大。15 個沒有首 token 的池均排入前五，尚無因果或答題品質結論。未進入 910 題，未使用其他切分、生成或評分。
+- RTX 3090 峰值 allocated 15.022 GiB，16 次前向 1.120 秒，載入至清理 14.095 秒。清理後可用 23,781 MiB，CPU 結算 397.650 秒，退出後 GPU 已用 1 MiB。全程 459.649 秒，預留上限 0.1277 卡時。CPU 程序峰值 RSS 19.142 GiB。
+- 完整 pytest **152 passed**。兩次 CPU 彙總的 JSON 與三張 SVG 位元組一致。Ruff check、變更檔格式和 git diff --check 通過。全庫格式檢查另有未修改的 comparison.py、demo.py、test_demo.py 三檔待格式化，保留原狀。
+
+離線複核，不需要 GPU 或重新校正。
+
+```bash
+export CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1
+run=local/runs/468a61e107a44a49954f3b533fdc2257
+(cd "$run" && sha256sum -c manifest.sha256)
+cmp "$run/sample.json" local/runs/faf7bfb62ae4405596da568b4dfae32d/sample.json
+.venv/bin/python tools/calibration_stability.py "$run" local/review
+for name in g05-stability.json g05-correlations.svg g05-w8-frequency.svg g05-position-info.svg; do
+  cmp "local/review/$name" "docs/$name"
+done
+.venv/bin/python -m pytest -q
+.venv/bin/ruff check src tests tools
+git diff --check
+```
+
 ## G05.1　真實模型 TAQ-IS 校正
 
 **2027-01-01 UTC 完成。** [實測報告與圖表](g05-calibration.md) · [完整 JSON](g05-rankings.json)。基於 `f81abbf6f40f37752edf8ffa99f51db15b29e4e3` 和本機新增 CLI。沿用 G04 的原始 Llama 3.1 8B Instruct、tokenizer、聊天模板及 FP16。只用 G02 校正題各 8 題，16 次單卡前向，Shared 1,664、Math 835、Logic 829 個有效 token。三份均為 `simulation=false`。未生成回答、計算 Accuracy、執行 910 題或改動 TAQ-IS。

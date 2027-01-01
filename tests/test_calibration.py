@@ -216,8 +216,10 @@ def test_release_before_ranking(monkeypatch):
         "max_memory_allocated",
         "max_memory_reserved",
         "memory_allocated",
+        "memory_reserved",
     ):
         monkeypatch.setattr(torch.cuda, name, lambda: 0)
+    monkeypatch.setattr(torch.cuda, "mem_get_info", lambda: (10, 12))
     monkeypatch.setattr(c.gc, "collect", lambda: events.append("collect"))
     monkeypatch.setattr(torch.cuda, "empty_cache", lambda: events.append("empty"))
     monkeypatch.setattr(c, "forward", lambda *args: events.append("forward"))
@@ -225,3 +227,149 @@ def test_release_before_ranking(monkeypatch):
     list(c.batches([(), ()], timing))
     assert events == ["forward", "forward", "collect", "empty"]
     assert timing["remaining_allocated_bytes"] == 0
+
+
+def test_multi_seed_stream():
+    manifest, inputs = c.encode(Tokenizer(), c.sample(questions()))
+    model = Model()
+    timing = {"forward_s": [], "transfer_s": 0}
+    stream = (c.forward(model, *item, "cpu", timing) for item in inputs)
+    groups = c.calibrate_many(stream, seeds=c.RANKING_SEEDS)
+    assert model.calls == 16
+    assert len(groups) == 3
+    for seed, group in groups.items():
+        for scope, report in c.summarize(group, manifest)["rankings"].items():
+            assert report["settings"]["seed"] == seed
+            assert report["valid_tokens"] == (48 if scope == "shared" else 24)
+            assert report["input_sha256"] == groups[c.SEED][scope]["input_sha256"]
+            assert report["stability"] == groups[c.SEED][scope]["stability"]
+
+
+def test_verify_reference(monkeypatch, tmp_path):
+    monkeypatch.setattr(c, "REFERENCE", tmp_path)
+    manifest, _ = c.encode(Tokenizer(), c.sample(questions()))
+    settings = {"model_seed": 20270104, "code": {}}
+    c.write_json(tmp_path / "sample.json", manifest)
+    c.write_json(tmp_path / "settings.json", settings)
+    # Substitute only the two pinned file hashes for this synthetic fixture.
+    hashes = {
+        "sample.json": "8cd7fbae6ebfdb7cd727dfdf83474562c66603068d35eb9f1f582f12b461430e",
+        "settings.json": "a834c5fda801fcc28286dcb1d2d35ad455482755e7b1cac94bbcb6a10b15f7c6",
+    }
+    monkeypatch.setattr(c, "file_hash", lambda path: hashes[path.name])
+    c.verify_reference(manifest, settings)
+    with pytest.raises(ValueError, match="題序"):
+        c.verify_reference(manifest[::-1], settings)
+    with pytest.raises(ValueError, match="model_seed"):
+        c.verify_reference(manifest, dict(settings, model_seed=0))
+    manifest[0]["ids_sha256"] = "different"
+    with pytest.raises(ValueError, match="token ID"):
+        c.verify_reference(manifest, settings)
+
+
+def test_stability_artifacts():
+    import math
+    from itertools import combinations
+    from statistics import fmean, pstdev
+
+    docs = Path(__file__).resolve().parents[1] / "docs"
+    data = json.loads((docs / "g05-stability.json").read_bytes())
+    original = json.loads((docs / "g05-rankings.json").read_bytes())
+    assert data["simulation"] is False
+    assert data["sample_sha256"] == original["sample_sha256"]
+    assert len(data["timing"]["forward_s"]) == 16
+    assert c.digest(data["settings"]) == data["settings_sha256"]
+    rankings = data["rankings"]
+    assert list(rankings) == list(map(str, c.RANKING_SEEDS))
+    scopes = ("shared", "Math", "Logic")
+    for seed, reports in rankings.items():
+        assert set(reports) == set(scopes)
+        for scope, report in reports.items():
+            ref = original["rankings"][scope]
+            assert report["settings"] == dict(ref["settings"], seed=int(seed))
+            assert report["valid_tokens"] == ref["valid_tokens"]
+            assert report["input_sha256"] == ref["input_sha256"]
+            assert report["stability"] == ref["stability"]
+            assert len(report["position0"]) == 32
+            assert all(
+                0 <= n <= (16 if scope == "shared" else 8) for n in report["position0"]
+            )
+            raw = {
+                k: v
+                for k, v in report.items()
+                if k not in ("simulation", "position0", "config_sha256", "bit_map")
+            }
+            assert c.digest(raw) == report["config_sha256"]
+            for key in ("info", "stability", "combined"):
+                assert len(report[key]) == 32 and all(map(math.isfinite, report[key]))
+            assert report["ranking"] == sorted(
+                range(32), key=lambda i: -report["combined"][i]
+            )
+            for k in c.BUDGETS:
+                bits = report["bit_map"][str(k)]
+                assert bits == c.allocate_bits(report["ranking"], k)
+                assert bits.count(8) == k
+            if int(seed) == c.SEED:
+                assert all(ref[k] == v for k, v in report.items() if k != "position0")
+                assert data["reproduction"][scope]["exact"]
+
+    def check_layers(stats, reports):
+        for i in range(32):
+            ranks = [r["ranking"].index(i) + 1 for r in reports]
+            assert stats["rank_mean"][i] == fmean(ranks)
+            assert stats["rank_sd"][i] == pytest.approx(pstdev(ranks))
+            for k in c.BUDGETS:
+                assert stats["w8_frequency"][str(k)][i] == sum(
+                    x <= k for x in ranks
+                ) / len(ranks)
+
+    by_scope = {t: {s: g[t] for s, g in rankings.items()} for t in scopes}
+    for axis, groups in [("across_seeds", by_scope), ("across_tasks", rankings)]:
+        for name, group in groups.items():
+            summary = data[axis][name]
+            check_layers(summary["layers"], group.values())
+            assert len(summary["pairs"]) == 3
+            for a, b in combinations(group, 2):
+                pair = summary["pairs"][f"{a}/{b}"]
+                left, right = group[a], group[b]
+                check_layers(pair["layers"], [left, right])
+                for k, v in c.compare(left["ranking"], right["ranking"]).items():
+                    assert pair[k] == v
+                for score in ("info", "stability", "combined"):
+                    diff = [abs(x - y) for x, y in zip(left[score], right[score])]
+                    assert pair["scores"][score] == {
+                        "mae": fmean(diff),
+                        "max_abs": max(diff),
+                    }
+
+
+def test_position_replay_matches_live_pools(monkeypatch):
+    from taqclaw import taq
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
+    from check_calibration_positions import first_token_counts
+
+    # Position-coded features make the actual final reservoirs observable.
+    sample = [
+        {"task": task, "valid_tokens": n}
+        for task, n in [("Math", 159), ("Logic", 99)] * 4
+    ]
+    batches = (
+        taq.Batch(
+            q["task"],
+            torch.arange(q["valid_tokens"], dtype=torch.float32)
+            .expand(32, 1, -1)
+            .unsqueeze(-1),
+        )
+        for q in sample
+    )
+    original = taq._Calibration.report
+
+    def inspect(self, scope):
+        report = original(self, scope)
+        retained = [int((layer.samples[:, 0] == 0).sum()) for layer in self.layers]
+        assert first_token_counts(sample, report) == retained
+        return report
+
+    monkeypatch.setattr(taq._Calibration, "report", inspect)
+    c.calibrate_many(batches, seeds=c.RANKING_SEEDS)
