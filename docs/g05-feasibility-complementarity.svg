@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 483" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#142e47" role="img">
+<title>Where did TAQ-8 and W8 disagree?</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="41" text-anchor="start" font-weight="700" fill="#142e47" font-size="24">Where did TAQ-8 and W8 disagree?</text>
+<text x="30" y="72" text-anchor="start" font-weight="400" fill="#486075" font-size="16">Each bar shows shares within one group. Counts at right use the same order as the colored segments.</text>
+<text x="624" y="119" text-anchor="middle" font-weight="700" fill="#007566" font-size="15">Both right</text>
+<text x="735" y="119" text-anchor="middle" font-weight="700" fill="#365eab" font-size="15">TAQ-8 only</text>
+<text x="846" y="119" text-anchor="middle" font-weight="700" fill="#a74417" font-size="15">W8 only</text>
+<text x="957" y="119" text-anchor="middle" font-weight="700" fill="#486075" font-size="15">Both wrong</text>
+<text x="30" y="156" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">All (284)</text>
+<rect x="185.00" y="139" width="280.11" height="22" fill="#007566" stroke="white"/>
+<text x="624" y="156" text-anchor="middle" font-weight="700" fill="#007566" font-size="17">215</text>
+<rect x="465.11" y="139" width="18.24" height="22" fill="#365eab" stroke="white"/>
+<text x="735" y="156" text-anchor="middle" font-weight="700" fill="#365eab" font-size="17">14</text>
+<rect x="483.35" y="139" width="39.08" height="22" fill="#a74417" stroke="white"/>
+<text x="846" y="156" text-anchor="middle" font-weight="700" fill="#a74417" font-size="17">30</text>
+<rect x="522.43" y="139" width="32.57" height="22" fill="#486075" stroke="white"/>
+<text x="957" y="156" text-anchor="middle" font-weight="700" fill="#486075" font-size="17">25</text>
+<text x="30" y="200" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">Math (142)</text>
+<rect x="185.00" y="183" width="333.52" height="22" fill="#007566" stroke="white"/>
+<text x="624" y="200" text-anchor="middle" font-weight="700" fill="#007566" font-size="17">128</text>
+<rect x="518.52" y="183" width="10.42" height="22" fill="#365eab" stroke="white"/>
+<text x="735" y="200" text-anchor="middle" font-weight="700" fill="#365eab" font-size="17">4</text>
+<rect x="528.94" y="183" width="15.63" height="22" fill="#a74417" stroke="white"/>
+<text x="846" y="200" text-anchor="middle" font-weight="700" fill="#a74417" font-size="17">6</text>
+<rect x="544.58" y="183" width="10.42" height="22" fill="#486075" stroke="white"/>
+<text x="957" y="200" text-anchor="middle" font-weight="700" fill="#486075" font-size="17">4</text>
+<text x="30" y="244" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">Logic (142)</text>
+<rect x="185.00" y="227" width="226.69" height="22" fill="#007566" stroke="white"/>
+<text x="624" y="244" text-anchor="middle" font-weight="700" fill="#007566" font-size="17">87</text>
+<rect x="411.69" y="227" width="26.06" height="22" fill="#365eab" stroke="white"/>
+<text x="735" y="244" text-anchor="middle" font-weight="700" fill="#365eab" font-size="17">10</text>
+<rect x="437.75" y="227" width="62.54" height="22" fill="#a74417" stroke="white"/>
+<text x="846" y="244" text-anchor="middle" font-weight="700" fill="#a74417" font-size="17">24</text>
+<rect x="500.28" y="227" width="54.72" height="22" fill="#486075" stroke="white"/>
+<text x="957" y="244" text-anchor="middle" font-weight="700" fill="#486075" font-size="17">21</text>
+<text x="30" y="302" text-anchor="start" font-weight="400" fill="#142e47" font-size="16">Boolean (51)</text>
+<rect x="185.00" y="285" width="239.41" height="22" fill="#007566" stroke="white"/>
+<text x="624" y="302" text-anchor="middle" font-weight="700" fill="#007566" font-size="17">33</text>
+<rect x="424.41" y="285" width="7.25" height="22" fill="#365eab" stroke="white"/>
+<text x="735" y="302" text-anchor="middle" font-weight="700" fill="#365eab" font-size="17">1</text>
+<rect x="431.67" y="285" width="50.78" height="22" fill="#a74417" stroke="white"/>
+<text x="846" y="302" text-anchor="middle" font-weight="700" fill="#a74417" font-size="17">7</text>
+<rect x="482.45" y="285" width="72.55" height="22" fill="#486075" stroke="white"/>
+<text x="957" y="302" text-anchor="middle" font-weight="700" fill="#486075" font-size="17">10</text>
+<text x="30" y="346" text-anchor="start" font-weight="400" fill="#142e47" font-size="16">Web of Lies (42)</text>
+<rect x="185.00" y="329" width="185.00" height="22" fill="#007566" stroke="white"/>
+<text x="624" y="346" text-anchor="middle" font-weight="700" fill="#007566" font-size="17">21</text>
+<rect x="370.00" y="329" width="35.24" height="22" fill="#365eab" stroke="white"/>
+<text x="735" y="346" text-anchor="middle" font-weight="700" fill="#365eab" font-size="17">4</text>
+<rect x="405.24" y="329" width="123.33" height="22" fill="#a74417" stroke="white"/>
+<text x="846" y="346" text-anchor="middle" font-weight="700" fill="#a74417" font-size="17">14</text>
+<rect x="528.57" y="329" width="26.43" height="22" fill="#486075" stroke="white"/>
+<text x="957" y="346" text-anchor="middle" font-weight="700" fill="#486075" font-size="17">3</text>
+<text x="30" y="390" text-anchor="start" font-weight="400" fill="#142e47" font-size="16">Deduction (49)</text>
+<rect x="185.00" y="373" width="249.18" height="22" fill="#007566" stroke="white"/>
+<text x="624" y="390" text-anchor="middle" font-weight="700" fill="#007566" font-size="17">33</text>
+<rect x="434.18" y="373" width="37.76" height="22" fill="#365eab" stroke="white"/>
+<text x="735" y="390" text-anchor="middle" font-weight="700" fill="#365eab" font-size="17">5</text>
+<rect x="471.94" y="373" width="22.65" height="22" fill="#a74417" stroke="white"/>
+<text x="846" y="390" text-anchor="middle" font-weight="700" fill="#a74417" font-size="17">3</text>
+<rect x="494.59" y="373" width="60.41" height="22" fill="#486075" stroke="white"/>
+<text x="957" y="390" text-anchor="middle" font-weight="700" fill="#486075" font-size="17">8</text>
+<path d="M30 265h980" stroke="#dbe4ea"/>
+<text x="30" y="436" text-anchor="start" font-weight="700" fill="#142e47" font-size="18">A chose the correct configuration on 30 of 44 disagreements.</text>
+<text x="30" y="464" text-anchor="start" font-weight="400" fill="#486075" font-size="16">Switching to W8 could recover 9 misses. Switching back to TAQ-8 could recover 5.</text>
+</svg>

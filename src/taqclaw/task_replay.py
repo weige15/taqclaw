@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from math import fsum
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from .budget_report import analyze
 from .comparison import PairedBootstrap
 from .development import exclusive_run
 from .development_report import merge
-from .questions import TASKS
+from .questions import TASKS, Question
 from .ranking_plans import MATH
 from .router_predictions import METHODS
 from .router_replay import diagnostics, quality
@@ -172,7 +173,20 @@ def paired(questions, configs, labels, math_interval):
     return reports, flips
 
 
-def build():
+@dataclass
+class ReplayTable:
+    plan: dict
+    labels: list[str]
+    questions: list[Question]
+    configs: dict
+    rows: dict
+    verification: dict
+    meta: dict
+    new: dict
+
+
+def verified_table():
+    """Shared CPU replay boundary. Keep all per-question data local."""
     plan, labels, meta, questions, maps, old = inputs()
     with exclusive_run(ROOT) as lock:
         new = verify_math(lock)
@@ -183,7 +197,21 @@ def build():
     if len(rows) != 1988 or len(maps) != 7:
         raise ValueError("需要 284 × 7 筆紀錄")
     configs = analyze(questions, maps, rows)["configurations"]
-    results, router = evaluate(plan, questions, labels, configs, rows)
+    verification = {
+        "records": len(rows),
+        "pilot": meta["pilot"],
+        "remaining": meta["remaining"],
+        "math": new["verification"],
+    }
+    return ReplayTable(plan, labels, questions, configs, rows, verification, meta, new)
+
+
+def build():
+    table = verified_table()
+    plan, meta, new = table.plan, table.meta, table.new
+    results, router = evaluate(
+        plan, table.questions, table.labels, table.configs, table.rows
+    )
     reference = read_json(REFERENCE)
     if any(router[key] != reference["routers"]["content"][key] for key in router):
         raise ValueError("Content Only 分類統計與 G05.5 不符")
@@ -202,7 +230,10 @@ def build():
         if actual["vs"]["FP16"] != expected["vs"]["FP16"]:
             raise ValueError("A 的成對區間與 G05.5 不符")
     paired_report, flips = paired(
-        questions, configs, labels, results[MATH]["vs"][SHARED]["Math"]
+        table.questions,
+        table.configs,
+        table.labels,
+        results[MATH]["vs"][SHARED]["Math"],
     )
     resources = new["resources"]
     resources["charged_hours"] = resources["charged_seconds"] / 3600
@@ -214,14 +245,9 @@ def build():
         "scope": "development only, single ranking seed, exploratory",
         "protocol_sha256": PLAN_HASH,
         "protocol": plan,
-        "verification": {
-            "records": len(rows),
-            "pilot": meta["pilot"],
-            "remaining": meta["remaining"],
-            "math": new["verification"],
-        },
+        "verification": table.verification,
         "settings": new["settings"],
-        "bit_maps": maps,
+        "bit_maps": {name: c["bit_map"] for name, c in table.configs.items()},
         "resources": resources,
         "token_weight": meta["token_weight"],
         "router": router,

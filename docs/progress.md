@@ -1,5 +1,16 @@
 # 本機進度
 
+## G05.7 競賽 baseline 可行性與路由改善空間
+
+**2027-01-02 UTC，基於 `2eeda23`，等待 review。** [結論與評分建議](g05-feasibility.md) · [彙總](g05-feasibility.json) · [映射 CSV](g05-feasibility-mappings.csv) · [重播命令](../README.md#g057-競賽-baseline-可行性)
+
+- 重播七套配置 × 284 題，核對 1,988 筆與 G05.5 原始預測。G05.6 的兩個 worker 雜湊獨立固定於 `92e460a`，歷史重播結果未變。新硬體需獨立實驗版本。未重新分類、校正、生成或讀取 validation、private test。新增 GPU 0 卡時。
+- 真實標籤與 Content 各 1,296 種映射，沒有同過品質點估計與雙預算者。A 保留為工程對照。兩配置逐題上限比 A 多 14 題，無法用於部署。A 在 10,000 次開發集重抽有 3,823 次 Request K 超標。
+- Python 3.11.16 和 3.12.3 的 JSON、CSV、四張 SVG 逐位元組相同。獨立用 NumPy 核對兩組全枚舉、兩種配置數限制的前緣、兩組逐題上限與重抽統計。逐題診斷只保留於 Git 忽略的 `local/g05-feasibility-diagnostics.json`。
+- 隔離 CPU 環境下 `python -m pytest -q -rs` 全部 262 項通過。PyTorch 2.8.0+cpu、Transformers 4.57.3 執行 `python -m tools.check_development --task-ranking`，核對 1,988 筆 token 紀錄、1,344 組量化權重抽樣與 291 個 FP16 參數張量。Ruff、變更檔格式與 `git diff --check` 通過。
+
+下次可執行 `CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 .venv/bin/python -m taqclaw.feasibility --out local/feasibility-review`。先討論試榜的流量組成、預算窗口和獨立來源容量，尚未凍結正式競賽門檻。
+
 ## G05.4 完整 development 共用排名預算比較
 
 **2027-01-01 UTC 完成，等待 review。** [判定與統計](g05-full-development.md) · [公開摘要](g05-full-development.json) · [CPU 複核及續跑](../README.md#g054-完整開發集預算比較)

@@ -78,6 +78,22 @@ def test_half_hour_limit(tmp_path):
         supervise(tmp_path, [], limit=limit)
 
 
+@pytest.mark.parametrize(
+    "worker", ["budget_sweep.py", "ranking_plans.py", "inference.py"]
+)
+def test_worker_version_is_independent_of_settings(worker, monkeypatch):
+    # Exercise the regression even on a checkout without the private run.
+    settings = read_json(PUBLIC)["settings"]
+    monkeypatch.setattr(task_ranking, "protocol", dict)
+    monkeypatch.setattr(
+        task_ranking, "expected_settings", lambda _: read_json(PUBLIC)["settings"]
+    )
+    task_ranking.check_math_settings(settings)
+    settings["code"][worker] = "a" * 64
+    with pytest.raises(ValueError, match=MATH):
+        task_ranking.check_math_settings(settings)
+
+
 @pytest.mark.skipif(
     not FULL.exists() or not (task_ranking.DEFAULT / "summary.json").exists(),
     reason="local G05.5 inputs required",
@@ -103,9 +119,15 @@ def test_original_records_and_settings(monkeypatch):
             == per_request_k("C", mode)
         )
     expected = task_ranking.expected_settings(plan)
-    expected["code"]["ranking_plans.py"] = "a" * 64
     task_ranking.check_math_settings(expected)
+    assert expected["code"] == read_json(PUBLIC)["settings"]["code"]
+    for worker in ("budget_sweep.py", "ranking_plans.py", "inference.py"):
+        changed = expected["code"] | {worker: "a" * 64}
+        with pytest.raises(ValueError, match=MATH):
+            task_ranking.check_math_settings(expected | {"code": changed})
     for field, value in [
+        ("gpu", expected["gpu"] | {"uuid": "another-card"}),
+        ("simulation", 0),
         ("scope", "shared"),
         ("bit_maps", {MATH: maps["TAQ-8"]}),
         ("generation", {}),
@@ -212,6 +234,8 @@ def test_public_task_ranking(tmp_path):
     assert report["verification"]["math"]["reused_g04"] == 0
     assert report["settings"]["scope"] == "Math"
     assert report["settings"]["simulation"] is False
+    for name, sha in task_ranking.G056_WORKER.items():
+        assert report["settings"]["code"][name] == sha
     assert report["bit_maps"][MATH] == scoped_plans(RANKINGS, [8], False, "Math")[MATH]
     assert 0 < report["resources"]["charged_seconds"] <= 1800
     assert report["router"]["correct"] == 227

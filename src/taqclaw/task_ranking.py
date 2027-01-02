@@ -27,6 +27,12 @@ RUN = ROOT / "sweep"
 PLAN = Path("configs/task-ranking.json")
 PLAN_HASH = "f66f567059172c5e60f2db916602290f6fb6fe0d313fbd722c462cebf74dfaa5"
 REFERENCE = Path("docs/g05-quantclaw-router.json")
+# SHA-256 of the worker files in Git 92e460a43c9600da63fa339f9910c31103ef3131.
+# G05.6 is a single historical run. A new worker needs its own protocol and run.
+G056_WORKER = {
+    "budget_sweep.py": "104f310ca8935c00b3a234f1989da85f371e8f5b9f8e69282ca22adf16cd4200",
+    "ranking_plans.py": "15774f23ca398c3293f64e070ed32ad9ef57f5935a24022c82e2b35d83ffdabd",
+}
 
 
 def protocol():
@@ -53,6 +59,7 @@ def expected_settings(plan):
         raise ValueError("原推論設定不符")
     return {
         **previous,
+        "code": previous["code"] | G056_WORKER,
         "scope": "Math",
         "bit_maps": scoped_plans(RANKINGS, [8], False, "Math"),
         "questions_sha256": plan["development_sha256"],
@@ -66,10 +73,7 @@ def expected_settings(plan):
 
 def check_math_settings(config):
     expected = expected_settings(protocol())
-    # Historical worker revisions differ. Preserve the inference and numerical code.
-    for key in ("budget_sweep.py", "ranking_plans.py"):
-        expected["code"][key] = config["code"][key]
-    if config != expected or config["simulation"] is not False:
+    if digest(config) != digest(expected) or config["simulation"] is not False:
         raise ValueError("Math-TAQ-8 與預定模型、提示或生成條件不符")
 
 

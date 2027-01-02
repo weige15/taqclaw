@@ -1,6 +1,6 @@
 # taqclaw
 
-最新結果見 [G05.6 QuantClaw 與任務專屬選層](#g056-quantclaw-與任務專屬選層)。同樣 K 下改用 Math 排名少答對 2 題 Math。保留 G05.5 為工程對照，尚無合格 baseline。
+最新結果見 [G05.7 競賽 baseline 可行性](#g057-競賽-baseline-可行性)。保留 QuantClaw + TAQ A 作學生挑戰的工程對照。完整 development 的 Macro 為 86.27%，Request K 15.86、Token K 14.64。現有四類固定映射均未通過暫定品質與預算要求。
 
 方案 A 只比較離線回答品質。先用兩筆合成請求檢查 Math 和 Logic 的混合精度預算。G01 只提供 CPU 範例，安裝後可離線執行，不需 GPU、模型權重、資料集或 API 金鑰。
 
@@ -309,7 +309,7 @@ done
 
 `--flips` 選用，會把 Math 和 Deduction 正誤翻轉的題號、預測類別和評分狀態寫入 `local/g05-task-flips.json`。公開目錄只輸出彙總與圖表。G05.5 測試容許重新分類產生的計時及記憶體差異，仍逐模式比對標籤摘要、混淆矩陣、配置和分數。G05.6 只接受原始凍結預測，請勿重新分類或重算校正。
 
-**生成或續跑** 僅供缺少 Math-TAQ-8 紀錄時使用。需相同 G04 推論環境、原始模型與 GPU 0。先通過 CPU 測試，預檢會比對原始 1,704 筆。指定單卡指令只補缺題，已完成時核對後退出。最後一行可在另一個終端查看進度。
+**生成或續跑** 僅供缺少 Math-TAQ-8 紀錄時使用。需相同 G04 推論環境、原始模型與原 GPU UUID。換租同型卡需要新實驗版本，詳見[換機邊界](docs/g05-feasibility.md#可重現性與換機邊界)。先通過 CPU 測試，預檢會比對原始 1,704 筆。指定單卡指令只補缺題，已完成時核對後退出。最後一行可在另一個終端查看進度。
 
 ```bash
 CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q
@@ -324,3 +324,22 @@ CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 local/inference/bin/python -m taqclaw.ta
 CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 \
   local/inference/bin/python -m tools.check_development --task-ranking
 ```
+
+## G05.7 競賽 baseline 可行性
+
+[分析與評分建議](docs/g05-feasibility.md) · [彙總 JSON](docs/g05-feasibility.json) · [映射 CSV](docs/g05-feasibility-mappings.csv) · [Request K 前緣](docs/g05-feasibility-request.svg) · [Token K 前緣](docs/g05-feasibility-token.svg) · [互補性](docs/g05-feasibility-complementarity.svg) · [預算重抽](docs/g05-feasibility-budget.svg)
+
+**保留 A 作工程對照，尚未凍結正式競賽規則。** 兩套配置共 44 題正誤不同，A 選對其中 30 題。雙預算下，依凍結 Content Only 查表的事後最佳為 246/284，只比 A 多一題。知道每題正誤才能達到兩套逐題上限 259/284。A 在 284 題只剩一次 W8 額度，10,000 次 development 來源重抽中 38.23% 超出請求預算，不能當成線上機率。
+
+**CPU 重播** 需要原 G05.4、G05.5 首份凍結預測與 G05.6 本機紀錄。在專案根目錄以 Python 3.11 或 3.12 執行，無需模型、torch、GPU 或網路。既有安裝若非 editable，可加 `PYTHONPATH=src`。
+
+```bash
+export CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1
+.venv/bin/python -m taqclaw.feasibility --out local/feasibility-review --diagnostics
+for f in local/feasibility-review/g05-feasibility*; do
+  cmp "$f" "docs/${f##*/}" || exit 1
+done
+.venv/bin/python -m pytest -q tests/test_feasibility.py tests/test_task_ranking.py
+```
+
+`--out` 輸出彙總、兩種路由各 1,296 列的映射與四張圖。`--diagnostics` 選用，逐題狀態和 token 數只寫入 Git 忽略的 `local/g05-feasibility-diagnostics.json`。只有公開檔案時可直接查看圖表、篩選 CSV 或執行測試，缺少本機紀錄的重播會略過。各歷史重播共用資料鎖，請依序執行。
