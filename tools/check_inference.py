@@ -6,11 +6,6 @@ from collections import Counter
 from contextlib import ExitStack
 from pathlib import Path
 
-import torch
-from safetensors import safe_open
-
-from taqclaw.inference import EOS, MODEL, inputs, tensor_hash
-from taqclaw.quantization import quantize_dequantize
 from taqclaw.verification import (
     check_negative,
     digest,
@@ -26,6 +21,11 @@ def require(condition, message):
 
 
 def audit_weights(run, config, maps):
+    from safetensors import safe_open
+
+    from taqclaw.inference import MODEL, tensor_hash
+    from taqclaw.quantization import quantize_dequantize
+
     files = json.loads((MODEL / "model.safetensors.index.json").read_bytes())[
         "weight_map"
     ]
@@ -70,8 +70,14 @@ def audit_weights(run, config, maps):
     return hashes
 
 
-def audit_outputs(output, prompts, tokenizer, fingerprint, evidence):
+def audit_outputs(
+    output, prompts, tokenizer, fingerprint, evidence, *, development=False, eos=None
+):
     """Check every stored row, including duplicate keys that reuse would collapse."""
+    if eos is None:
+        from taqclaw.inference import EOS
+
+        eos = EOS
     rows = {}
     vocab_size = len(tokenizer)
     for line in output.read_bytes().splitlines():
@@ -85,27 +91,49 @@ def audit_outputs(output, prompts, tokenizer, fingerprint, evidence):
         require(row["run_sha256"] == fingerprint, "run fingerprint")
         require(row["evidence_sha256"] == evidence[key[0]], "layer evidence")
         require(row["prompt_sha256"] == prompt["sha256"], "input tokens")
+        length = len(prompt["ids"])
+        truncated = development and length > 1024
         require(
-            row["input_tokens"] == len(prompt["ids"]) and not row["input_truncated"],
+            row["input_tokens"] == length and row["input_truncated"] is truncated,
             "input length",
         )
-        require(row["status"] == "ok" and not row.get("error"), "exception")
-        ids = row["generated_ids"]
-        require(0 < len(ids) == row["output_tokens"] <= 512, "output length")
-        require(all(type(t) is int and 0 <= t < vocab_size for t in ids), "token id")
-        require(not set(EOS).intersection(ids[:-1]), "early EOS")
-        require(ids[-1] in EOS or len(ids) == 512, "stop reason")
-        require(row["output_truncated"] == (ids[-1] not in EOS), "truncation flag")
-        text = tokenizer.decode(ids, skip_special_tokens=True)
-        require(
-            text == row["text"] and text.strip() and "\ufffd" not in text, "decoding"
-        )
+        require(not row.get("error"), "exception")
         require(0 < row["peak_allocated"] <= row["peak_reserved"], "GPU memory")
+        ids = row["generated_ids"]
+        if truncated:
+            require(
+                row["status"] == "input_truncated"
+                and ids == []
+                and row["text"] == ""
+                and row["output_tokens"] == 0
+                and row["output_truncated"] is False,
+                "skipped input",
+            )
+        else:
+            require(row["status"] == "ok", "status")
+            require(0 < len(ids) == row["output_tokens"] <= 512, "output length")
+            require(
+                all(type(t) is int and 0 <= t < vocab_size for t in ids), "token id"
+            )
+            require(not set(eos).intersection(ids[:-1]), "early EOS")
+            require(ids[-1] in eos or len(ids) == 512, "stop reason")
+            require(row["output_truncated"] is (ids[-1] not in eos), "truncation flag")
+            text = tokenizer.decode(ids, skip_special_tokens=True)
+            require(
+                text == row["text"]
+                and (development or text.strip())
+                and "\ufffd" not in text,
+                "decoding",
+            )
         rows[key] = row
     return rows
 
 
 def audit(run):
+    import torch
+
+    from taqclaw.inference import MODEL, inputs
+
     torch.set_num_threads(4)
     tokenizer, prompts, maps = inputs()
     config = json.loads((run / "settings.json").read_bytes())

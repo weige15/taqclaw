@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
+router = ["torch==2.8.0", "sentence-transformers==5.1.2", "transformers==4.57.3", "sentencepiece==0.2.3", "numpy==2.4.6"]
 taq = ["torch>=2.0", "numpy>=1.24"]
 model = ["torch==2.8.0", "transformers==4.57.3"]
 # Legacy placeholder. Hardware-specific wheels are selected separately.

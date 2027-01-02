@@ -33,7 +33,12 @@ def main():
         settings = read_json(folder / "settings.json")
         evidence = read_json(folder / "summary.json")["evidence_sha256"]
         rows = audit_outputs(
-            folder / "outputs.jsonl", prompts, tokenizer, digest(settings), evidence
+            folder / "outputs.jsonl",
+            prompts,
+            tokenizer,
+            digest(settings),
+            evidence,
+            development=True,
         )
         require(set(rows) == {(tag, q.id) for tag in maps for q in qs}, "coverage")
         print(len(rows), "records verified")

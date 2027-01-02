@@ -21,8 +21,9 @@ from .development import (
     PILOT,
     ROOT,
     check_settings,
+    exclusive_run,
     pilot_report,
-    sessions_with_usage,
+    settle_sessions,
     split,
 )
 from .verification import digest, file_hash, write_json
@@ -47,6 +48,11 @@ def merge(full, maps, pilot, new):
 
 
 def verify_runs():
+    with exclusive_run(ROOT) as lock:
+        return _verify_runs(lock)
+
+
+def _verify_runs(lock):
     full, pilot, remaining = split()
     previous = pilot_report(PILOT)
     path = ROOT / "remaining.jsonl"
@@ -66,7 +72,7 @@ def verify_runs():
     old_rows, _ = load_records(PILOT, pilot, old)
     new_rows, _ = load_records(run, remaining, new)
     rows = merge(full, maps, old_rows, new_rows)
-    sessions = sessions_with_usage(ROOT / "sessions.json")
+    sessions = settle_sessions(ROOT, lock)
     seconds = sum(s["seconds"] for s in sessions)
     usage = current["resources"]
     if not usage["new_card_hours"] * 3600 <= seconds <= LIMIT:

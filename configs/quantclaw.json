@@ -1,0 +1,27 @@
+{
+  "quant": {
+    "defaultTaskType": "math",
+    "taskTypes": [
+      {
+        "id": "math",
+        "description": "Solve an arithmetic word problem involving quantities, prices, rates, time or measurements.",
+        "keywords": ["how many", "how much", "total", "cost", "each", "remaining", "dollars", "per hour"]
+      },
+      {
+        "id": "boolean",
+        "description": "Evaluate a symbolic Boolean expression by applying logical operators to truth values with parentheses and precedence.",
+        "keywords": ["boolean expression", "conjunction", "disjunction", "negation", "logical operators", "parentheses"]
+      },
+      {
+        "id": "web_of_lies",
+        "description": "Trace a chain of statements about other people's honesty to determine whether a speaker is trustworthy.",
+        "keywords": ["lies", "liar", "lying", "truth", "truthful", "says", "honesty"]
+      },
+      {
+        "id": "logical_deduction",
+        "description": "Deduce the relative order or position of objects from comparison clues and identify a consistent arrangement.",
+        "keywords": ["order", "left", "right", "ranking", "before", "after", "older", "younger", "position"]
+      }
+    ]
+  }
+}

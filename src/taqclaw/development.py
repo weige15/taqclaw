@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
 
@@ -15,16 +16,14 @@ from .g04_scoring import QUESTIONS
 from .verification import digest, file_hash, write_atomic, write_json
 
 FULL = QUESTIONS.with_name("development.jsonl")
+FULL_HASH = "a1ee925bc2bf623bb1fc46665e50142211012195381726a8fa92c5cdd115cf9d"
 PILOT = Path("local/runs/g05-budget")
 ROOT = Path("local/runs/g05-development")
 LIMIT = 10800
 
 
 def split():
-    if (
-        file_hash(FULL)
-        != "a1ee925bc2bf623bb1fc46665e50142211012195381726a8fa92c5cdd115cf9d"
-    ):
+    if file_hash(FULL) != FULL_HASH:
         raise ValueError("完整開發題單不符")
     full, pilot = roster(FULL), roster(QUESTIONS)
     if not set(pilot) <= set(full) or len(pilot) != 16 or len(full) != 284:
@@ -88,6 +87,35 @@ def sessions_with_usage(ledger):
     return sessions
 
 
+@contextmanager
+def exclusive_run(root):
+    # The supervisor passes this descriptor to its child. An orphaned worker
+    # therefore prevents a report from settling the reservation too early.
+    with (root / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield lock
+
+
+def settle_sessions(root, lock):
+    """Freeze an interrupted reservation only under the inherited run lock."""
+    ledger = root / "sessions.json"
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    sessions = sessions_with_usage(ledger)
+    if sessions != read_json(ledger):
+        write_json(ledger, sessions)
+    return sessions
+
+
+def status_sessions(root):
+    if (root / "sweep/summary.json").exists():
+        try:
+            with exclusive_run(root) as lock:
+                return settle_sessions(root, lock)
+        except BlockingIOError:
+            pass  # The worker or supervisor can still be finalizing the run.
+    return sessions_with_usage(root / "sessions.json")
+
+
 def boot():
     return digest(Path("/proc/sys/kernel/random/boot_id").read_text())
 
@@ -139,7 +167,7 @@ def execute(args):
         output = run / "outputs.jsonl"
         count = len(output.read_bytes().splitlines()) if output.exists() else 0
         logged = sum(event["seconds"] for event in attempts(run))
-        sessions = sessions_with_usage(ROOT / "sessions.json")
+        sessions = status_sessions(ROOT)
         balance = LIMIT - sum(s["seconds"] for s in sessions)
         print(f"{count}/1608 已保存，載入至最近檢查點累計 {logged / 3600:.4f} 卡時")
         print(f"含啟動、失敗的保守餘額 {balance / 3600:.4f} 卡時")
@@ -149,8 +177,7 @@ def execute(args):
     pilot_report(PILOT)
     _, _, remaining = split()
     ROOT.mkdir(exist_ok=True)
-    with (ROOT / ".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with exclusive_run(ROOT) as lock:
         path = ROOT / "remaining.jsonl"
         data = "".join(
             json.dumps(asdict(q), ensure_ascii=False) + "\n" for q in remaining
@@ -164,6 +191,7 @@ def execute(args):
             run = ROOT / "sweep"
             if (run / "summary.json").exists():
                 replay(run, path, RANKINGS)
+                settle_sessions(ROOT, lock)
                 print("已完成")
                 return
             if run.exists() and not (ROOT / "sessions.json").exists():

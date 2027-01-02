@@ -63,3 +63,47 @@ def test_recover_upper_bound_after_supervisor_loss(monkeypatch, tmp_path):
     write_json(ledger, charged)
     monkeypatch.setattr(development.time, "monotonic", lambda: 220)
     assert development.sessions_with_usage(ledger) == charged
+
+
+def test_completed_run_settles_once_under_worker_lock(monkeypatch, tmp_path):
+    ledger = tmp_path / "sessions.json"
+    pending = [
+        {"seconds": 10800, "timing_complete": False, "boot": "one", "started": 20}
+    ]
+    write_json(ledger, pending)
+    monkeypatch.setattr(development, "boot", lambda: "one")
+    monkeypatch.setattr(development.time, "monotonic", lambda: 120)
+
+    def report():
+        with development.exclusive_run(tmp_path) as lock:
+            return development.settle_sessions(tmp_path, lock)
+
+    with development.exclusive_run(tmp_path):
+        with pytest.raises(BlockingIOError):
+            report()
+        assert development.read_json(ledger) == pending
+    charged = report()
+    assert charged == [{"seconds": 100, "timing_complete": False}]
+    assert development.read_json(ledger) == charged
+    monkeypatch.setattr(development.time, "monotonic", lambda: 220)
+    assert report() == charged
+
+
+def test_status_preserves_reservation_across_reboot(tmp_path, monkeypatch):
+    ledger = tmp_path / "sessions.json"
+    pending = [
+        {"seconds": 10800, "timing_complete": False, "boot": "one", "started": 20}
+    ]
+    write_json(ledger, pending)
+    monkeypatch.setattr(development, "boot", lambda: "two")
+    development.status_sessions(tmp_path)
+    assert development.read_json(ledger) == pending
+    (tmp_path / "sweep").mkdir()
+    write_json(tmp_path / "sweep/summary.json", {})
+    with development.exclusive_run(tmp_path):
+        development.status_sessions(tmp_path)
+        assert development.read_json(ledger) == pending
+    expected = [{"seconds": 10800, "timing_complete": False}]
+    assert development.status_sessions(tmp_path) == expected
+    assert development.read_json(ledger) == expected
+    assert development.status_sessions(tmp_path) == expected

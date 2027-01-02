@@ -1,5 +1,7 @@
 # taqclaw
 
+最新結果見 [G05.5 四類 QuantClaw 離線重播](#g055-quantclaw-四類任務離線重播)。284 題的回答 Macro 為 86.27%，Math 仍未達品質門檻。
+
 方案 A 只比較離線回答品質。先用兩筆合成請求檢查 Math 和 Logic 的混合精度預算。G01 只提供 CPU 範例，安裝後可離線執行，不需 GPU、模型權重、資料集或 API 金鑰。
 
 ## 快速開始
@@ -258,3 +260,33 @@ CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 local/inference/bin/python -m taqclaw.de
 - 保留整個 `local/runs/g05-development/`。外層 `sessions.json` 按單卡程序牆鐘扣抵 3 卡時，含啟動和失敗。內層 `sweep/attempts.jsonl` 每次載入一筆，逐題原子替換累計秒數和峰值，再保存答案。兩者有重疊，請勿相加。
 - 續跑使用相同命令。程序突斷時已落盤的題目會重新驗證，`timing_complete=false` 的內層計時只有下界。外層若也中斷，能核對同次開機的單調時鐘時會保守計入停機空檔，無法核對則保留預扣額。不可換目錄重置額度。
 - 只需 CPU 重算時不必啟動生成命令。缺失、錯置、雜湊不符或卡時不足時，保留原始檔案查驗。請勿提交本機題單、逐題輸出、權重與檢查點。
+
+## G05.5 QuantClaw 四類任務離線重播
+
+[結果與決策](docs/g05-quantclaw-router.md) · [彙總 JSON](docs/g05-quantclaw-router.json) · [混淆矩陣](docs/g05-quantclaw-confusion.svg) · [Accuracy vs K](docs/g05-quantclaw-accuracy.svg) · [CPU 延遲](docs/g05-quantclaw-latency.svg)
+
+**Content Only 答對 245/284，Macro 86.27%。** 比固定 TAQ-8、TAQ-16 及同配比 Random 分別高 5.63、8.80、3.79 個百分點，與全 W8 同分。請求 K 15.86、token K 14.64。分類錯 57 題，全部仍選到與四類 Oracle 相同的配置。Math 相對 FP16 低 1.41 點，未達品質門檻。這是由 G05.4 結果衍生的探索性策略。
+
+**已有凍結預測時只需離線評分。** 在專案根目錄使用 G05.4 的本機紀錄和 `local/runs/quantclaw/{manifest,predictions,summary}.json`，無需模型、index、torch 或 GPU。只看公開結果可單跑測試，缺本機檔案時會跳過實際紀錄重播。
+
+```bash
+.venv/bin/python -m pytest -q tests/test_router.py tests/test_budget_usage.py tests/test_output_audit.py
+.venv/bin/python -m taqclaw.router_replay --out local/router-review
+```
+
+**初次分類** 需 Linux、Git、curl、sha256sum、Python 3.11 和 G02 固定的 development 題單。以下使用 uv 建立隔離環境，下載官方 MIT 程式及約 2.3 GB 的 BGE-M3，不更動 Llama 環境。取得模型後分類及重播皆離線。官方逐題進度寫入本機 log。
+
+```bash
+uv venv local/router-env --python 3.11
+uv pip install --python local/router-env/bin/python 'torch==2.8.0+cpu' --index https://download.pytorch.org/whl/cpu
+uv pip install --python local/router-env/bin/python -e '.[router]'
+PATH="$PWD/local/router-env/bin:$PATH" scripts/setup_quantclaw.sh
+run=local/runs/quantclaw
+OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 \
+  local/router-env/bin/python -B -m taqclaw.router_predictions --run "$run" 2>local/quantclaw.log
+local/router-env/bin/python -m taqclaw.router_replay --run "$run" --out local/router-review
+```
+
+- [預測入口](src/taqclaw/router_predictions.py) 拒絕覆寫現有目錄。重測請指定新的 `run`，兩條命令使用同一路徑。預測及 summary 完成後才能評分。分類失敗選 TAQ-8，會列出 fallback 數。安裝、題序、雜湊或紀錄不符時停止。
+- 重播同一份凍結預測可用 `cmp local/router-review/g05-quantclaw-router.json docs/g05-quantclaw-router.json` 比對。重新分類時延遲、記憶體及含計時的雜湊會改變，可比較 `freeze.modes` 內的 `labels_sha256` 與 `policies`。
+- G05.4 已完成但外層計時中斷時，報告或狀態查詢會在取得排他鎖後一次保存保守用量，仍標示 `timing_complete=false`。CPU 稽核將合法空白輸出和跳過的超長輸入保留計零。重播不啟動 Llama、不重算 TAQ 排名。

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 378" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#142e47" role="img">
+<title>CPU routing latency per prompt</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="41" text-anchor="start" font-weight="700" fill="#142e47" font-size="24">CPU routing latency per prompt</text>
+<text x="30" y="72" text-anchor="start" font-weight="400" fill="#486075" font-size="16">BGE-M3   /   8 Torch threads   /   cold start 19.35 s including index build   /   peak RSS 2008 MiB</text>
+<text x="30" y="158" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">Content only</text>
+<text x="210" y="138" text-anchor="end" font-weight="400" fill="#486075" font-size="16">P50</text>
+<rect x="232" y="117" width="363.52323239026396" height="30" rx="3" fill="#007566"/>
+<text x="609.523232390264" y="138" text-anchor="start" font-weight="700" fill="#007566" font-size="16">204.2 ms</text>
+<text x="210" y="181" text-anchor="end" font-weight="400" fill="#486075" font-size="16">P95</text>
+<rect x="232" y="160" width="491.15662331201116" height="30" rx="3" fill="#142e47"/>
+<text x="737.1566233120111" y="181" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">275.9 ms</text>
+<text x="30" y="277" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">Full prompt</text>
+<text x="210" y="257" text-anchor="end" font-weight="400" fill="#486075" font-size="16">P50</text>
+<rect x="232" y="236" width="372.3663585774008" height="30" rx="3" fill="#007566"/>
+<text x="618.3663585774008" y="257" text-anchor="start" font-weight="700" fill="#007566" font-size="16">209.2 ms</text>
+<text x="210" y="300" text-anchor="end" font-weight="400" fill="#486075" font-size="16">P95</text>
+<rect x="232" y="279" width="630.0" height="30" rx="3" fill="#142e47"/>
+<text x="876.0" y="300" text-anchor="start" font-weight="700" fill="#142e47" font-size="16">353.9 ms</text>
+<text x="30" y="350" text-anchor="start" font-weight="400" fill="#486075" font-size="16">284 calls per mode, alternating input order. Timing excludes Llama generation and offline scoring.</text>
+</svg>
