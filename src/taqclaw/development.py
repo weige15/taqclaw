@@ -120,12 +120,12 @@ def boot():
     return digest(Path("/proc/sys/kernel/random/boot_id").read_text())
 
 
-def supervise(root, command, pass_fds=()):
+def supervise(root, command, pass_fds=(), *, limit=LIMIT):
     # Reserve the entire balance before spawning. If this supervisor is lost,
     # never grant an unverified second allowance on restart.
     ledger = root / "sessions.json"
     sessions = sessions_with_usage(ledger)
-    remaining = LIMIT - sum(s["seconds"] for s in sessions)
+    remaining = limit - sum(s["seconds"] for s in sessions)
     if remaining < 240:
         raise SystemExit(
             f"剩餘 {remaining / 3600:.4f} 卡時，無法安全啟動，請檢查 sessions.json"

@@ -1,6 +1,6 @@
 # taqclaw
 
-最新結果見 [G05.5 四類 QuantClaw 離線重播](#g055-quantclaw-四類任務離線重播)。284 題的回答 Macro 為 86.27%，Math 仍未達品質門檻。
+最新結果見 [G05.6 QuantClaw 與任務專屬選層](#g056-quantclaw-與任務專屬選層)。同樣 K 下改用 Math 排名少答對 2 題 Math。保留 G05.5 為工程對照，尚無合格 baseline。
 
 方案 A 只比較離線回答品質。先用兩筆合成請求檢查 Math 和 Logic 的混合精度預算。G01 只提供 CPU 範例，安裝後可離線執行，不需 GPU、模型權重、資料集或 API 金鑰。
 
@@ -290,3 +290,37 @@ local/router-env/bin/python -m taqclaw.router_replay --run "$run" --out local/ro
 - [預測入口](src/taqclaw/router_predictions.py) 拒絕覆寫現有目錄。重測請指定新的 `run`，兩條命令使用同一路徑。預測及 summary 完成後才能評分。分類失敗選 TAQ-8，會列出 fallback 數。安裝、題序、雜湊或紀錄不符時停止。
 - 重播同一份凍結預測可用 `cmp local/router-review/g05-quantclaw-router.json docs/g05-quantclaw-router.json` 比對。重新分類時延遲、記憶體及含計時的雜湊會改變，可比較 `freeze.modes` 內的 `labels_sha256` 與 `policies`。
 - G05.4 已完成但外層計時中斷時，報告或狀態查詢會在取得排他鎖後一次保存保守用量，仍標示 `timing_complete=false`。CPU 稽核將合法空白輸出和跳過的超長輸入保留計零。重播不啟動 Llama、不重算 TAQ 排名。
+
+## G05.6 QuantClaw 與任務專屬選層
+
+[結果與建議](docs/g05-task-ranking.md) · [固定設定](configs/task-ranking.json) · [彙總 JSON](docs/g05-task-ranking.json) · [逐層配置](docs/g05-task-layers.svg) · [品質與預算](docs/g05-task-accuracy.svg) · [成對分差](docs/g05-task-paired.svg)
+
+**建議保留 A。** 284 題 development 的 Content Only 答對數依序為 A 原始配置 245、B 共用 Math 排名 241、C 任務專屬 244。三組請求 K 都是 15.86，token K 都低於 16，Math 都未過品質門檻。單一排名種子只供探索。
+
+**CPU 重播** 使用原本的 G05.4 紀錄、G05.5 首份 `local/runs/quantclaw` 凍結檔及 `local/runs/g05-task-ranking`。無需 torch、模型或 Router 環境。若只有公開檔案，可執行第一行，需本機資料的測試會略過。
+
+```bash
+CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q tests/test_router.py tests/test_task_ranking.py
+.venv/bin/python -m taqclaw.task_replay --out local/task-review --flips
+for file in g05-task-ranking.json g05-task-layers.svg g05-task-accuracy.svg g05-task-paired.svg; do
+  cmp "local/task-review/$file" "docs/$file" || exit 1
+done
+```
+
+`--flips` 選用，會把 Math 和 Deduction 正誤翻轉的題號、預測類別和評分狀態寫入 `local/g05-task-flips.json`。公開目錄只輸出彙總與圖表。G05.5 測試容許重新分類產生的計時及記憶體差異，仍逐模式比對標籤摘要、混淆矩陣、配置和分數。G05.6 只接受原始凍結預測，請勿重新分類或重算校正。
+
+**生成或續跑** 僅供缺少 Math-TAQ-8 紀錄時使用。需相同 G04 推論環境、原始模型與 GPU 0。先通過 CPU 測試，預檢會比對原始 1,704 筆。指定單卡指令只補缺題，已完成時核對後退出。最後一行可在另一個終端查看進度。
+
+```bash
+CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q
+.venv/bin/python -m taqclaw.task_ranking
+CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 local/inference/bin/python -m taqclaw.task_ranking --generate
+.venv/bin/python -m taqclaw.task_ranking --status
+```
+
+保留整個 `local/runs/g05-task-ranking/`，含每題原子更新的 `sweep/outputs.jsonl`、內層計時和外層 `sessions.json`。同一額度累計 1,800 秒，包含啟動、驗證、失敗與重試。不要刪除用量檔或更換目錄。接近上限會保存進度並停止。可另以原始模型做獨立 CPU 稽核。稽核、重播和測試共用資料鎖，請依序執行。
+
+```bash
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 \
+  local/inference/bin/python -m tools.check_development --task-ranking
+```

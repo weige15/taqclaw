@@ -1,0 +1,50 @@
+{
+  "policies": {
+    "A": {
+      "math": "TAQ-8",
+      "boolean": "W8",
+      "web_of_lies": "W8",
+      "logical_deduction": "TAQ-8"
+    },
+    "B": {
+      "math": "Math-TAQ-8",
+      "boolean": "W8",
+      "web_of_lies": "W8",
+      "logical_deduction": "Math-TAQ-8"
+    },
+    "C": {
+      "math": "Math-TAQ-8",
+      "boolean": "W8",
+      "web_of_lies": "W8",
+      "logical_deduction": "TAQ-8"
+    }
+  },
+  "fixed": [
+    "FP16",
+    "W8",
+    "TAQ-8",
+    "TAQ-16",
+    "Math-TAQ-8"
+  ],
+  "random": "exact expectation at content configuration counts",
+  "router": "content",
+  "predictions_sha256": "01ec17c21b7fa5f3207dbcf180120af05d60cd998fa2f4c5fdd790aa25e57f97",
+  "reference_sha256": "55db1323b54dd019a37231f404f5c36431b938d9ebd5bad5faf9fbafe88f68c4",
+  "ranking_sha256": "3e29943a3ac5ccef09590df1f831fbd7b5803fd239323c5b70503848da788d66",
+  "ranking_seed": 20270103,
+  "development_sha256": "a1ee925bc2bf623bb1fc46665e50142211012195381726a8fa92c5cdd115cf9d",
+  "scoring_sha256": "44d387d5b256ed009dfa06c334a242a3f7f90418bb2906ed5909931a35787a49",
+  "pilot_settings_sha256": "9059fdc8062676d46447ea220c4ccda089387e88af6bbaf1eafa7ccf263fe7c1",
+  "remaining_settings_sha256": "43e0809f145a5c54aa4af40521982165214608ac6ddefb51650b338e622f651c",
+  "bootstrap": {
+    "seed": 20270102,
+    "draws": 10000,
+    "unit": "source"
+  },
+  "gate": {
+    "delta_pp_at_least": -1,
+    "lower95_pp_above": -2
+  },
+  "max_k": 16,
+  "limit_seconds": 1800
+}

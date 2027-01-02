@@ -1,4 +1,4 @@
-"""Single-card generation for a shared-ranking precision sweep."""
+"""Single-card generation for verified precision plans."""
 
 import argparse
 import fcntl
@@ -22,7 +22,6 @@ from .budget import (
     check_proof,
     check_record,
     load_records,
-    plans,
     read_json,
     read_lines,
     roster,
@@ -30,6 +29,7 @@ from .budget import (
 from .budget_usage import Attempt, attempts
 from .g04_scoring import OUTPUT_HASH, QUESTIONS
 from .quantization import quantization_settings
+from .ranking_plans import scoped_plans
 from .verification import digest, file_hash, write_json
 
 
@@ -108,7 +108,7 @@ def prepare(args, questions, maps):
         "questions_sha256": file_hash(args.questions),
         "ranking_sha256": RANKING_HASH,
         "ranking_seed": 20270103,
-        "scope": "shared",
+        "scope": args.scope,
         "simulation": False,
         "quantization": quantization_settings(),
         "bit_maps": maps,
@@ -316,7 +316,7 @@ def generate(
 
 @torch.inference_mode()
 def execute(args):
-    maps = plans(args.ranking, args.k, args.fp16)
+    maps = scoped_plans(args.ranking, args.k, args.fp16, args.scope)
     questions = roster(args.questions)
     torch.set_num_threads(6)
     torch.manual_seed(inference.SEED)
@@ -329,6 +329,14 @@ def execute(args):
             raise ValueError("需要空目錄或相同設定的 run")
         print("Checking G04 model, tokenizer and generation", flush=True)
         config, tokenizer, prompts, generation = prepare(args, questions, maps)
+        if args.scope == "Math":
+            from .task_ranking import PLAN_HASH, check_math_settings
+
+            config["protocol_sha256"] = PLAN_HASH
+            config["code"]["ranking_plans.py"] = file_hash(
+                Path(__file__).with_name("ranking_plans.py")
+            )
+            check_math_settings(config)
         if args.verify_pilot:
             from .development import verify_pilot
 
@@ -383,6 +391,7 @@ def main():
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--questions", type=Path, default=QUESTIONS)
     parser.add_argument("--ranking", type=Path, default=RANKINGS)
+    parser.set_defaults(scope="shared")
     parser.add_argument("--k", type=int, nargs="*", default=BUDGETS)
     parser.add_argument("--fp16", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--reuse-g04", type=Path, help="核對後只沿用 W4、W8")

@@ -1,12 +1,13 @@
 import json
+from collections import Counter
 from pathlib import Path
 from unittest.mock import Mock
 from xml.etree import ElementTree
 
 import pytest
 
-from taqclaw import comparison
-from taqclaw.budget import read_json
+from taqclaw import comparison, router_replay
+from taqclaw.budget import read_json, roster
 from taqclaw.development import FULL
 from taqclaw.quantclaw import CONFIG, LABELS, VERSION, Router
 from taqclaw.questions import DATASETS, TEMPLATE, Question
@@ -14,6 +15,7 @@ from taqclaw.router_charts import draw
 from taqclaw.router_predictions import (
     DEFAULT,
     FULL_HASH,
+    METHODS,
     MODES,
     POLICY,
     classify,
@@ -217,17 +219,96 @@ def test_public_report_and_charts(tmp_path):
     not (DEFAULT / "summary.json").exists() or not FULL.exists(),
     reason="local freeze and development records required",
 )
-def test_replay_local_records():
-    replay = build(DEFAULT)
+@pytest.mark.parametrize("run", [DEFAULT, DEFAULT.with_name("quantclaw-check")])
+def test_replay_local_records(run):
+    if not (run / "summary.json").exists():
+        pytest.skip("optional independent freeze unavailable")
     public = read_json(PUBLIC)
-    assert replay["verification"] == public["verification"]
-    assert replay["policies"]["oracle"] == public["policies"]["oracle"]
-    # A new run will have different CPU timings even with identical predictions.
-    if replay["freeze"]["predictions_sha256"] == public["freeze"]["predictions_sha256"]:
-        assert json.loads(json.dumps(replay)) == public
+    assert_reproduced(build(run), public)
+    questions = roster(FULL)
+    _, _, labels = load_frozen(run, [q.prompt for q in questions])
+    truth = [METHODS[q.method] for q in questions]
+    selections = dict(router_replay.plans(questions, truth, labels))
+    assert_selections(
+        selections, {"oracle": truth, **labels}, public["manifest"]["policy"]
+    )
+
+
+def assert_selections(selections, modes, policy):
+    for name, labels in modes.items():
+        configs = [policy[label] for label in labels]
+        assert selections[name] == [{config: 1} for config in configs]
+        mix = {config: n / len(labels) for config, n in Counter(configs).items()}
+        assert selections["random_" + name] == [mix] * len(labels)
+
+
+def semantic_report(report):
+    # load_frozen already verified both file digests against their own data.
+    data = json.loads(json.dumps(report))
+    data["manifest"].pop("cold_start_s")
+    freeze = data["freeze"]
+    for key in ("manifest_sha256", "predictions_sha256", "peak_rss_mib"):
+        freeze.pop(key)
+    for mode in MODES:
+        for field in ("p50_ms", "p95_ms"):
+            freeze["modes"][mode].pop(field, None)
+    return data
+
+
+def assert_reproduced(replay, public):
+    actual, expected = map(semantic_report, (replay, public))
+    for mode in MODES:
+        assert actual["freeze"]["modes"][mode] == expected["freeze"]["modes"][mode]
+        assert actual["routers"][mode] == expected["routers"][mode]
+    assert actual["policies"] == expected["policies"]
+    assert actual == expected
+
+
+def test_valid_but_wrong_configuration():
+    modes = {"content": ["math", "boolean"]}
+    selections = dict(router_replay.plans([Mock(), Mock()], modes["content"], modes))
+    assert_selections(selections, modes, POLICY)
+    selections["content"][0] = {"TAQ-16": 1}
+    with pytest.raises(AssertionError):
+        assert_selections(selections, modes, POLICY)
+    # Even swapping two valid assignments without changing counts is a regression.
+    selections["content"] = [{"W8": 1}, {"TAQ-8": 1}]
+    with pytest.raises(AssertionError):
+        assert_selections(selections, modes, POLICY)
+
+
+def test_latency_only():
+    replay = read_json(PUBLIC)
+    replay["freeze"]["modes"]["content"]["p50_ms"] += 1
+    replay["freeze"]["predictions_sha256"] = digest("different timings")
+    replay["manifest"]["cold_start_s"] += 2
+    replay["freeze"]["manifest_sha256"] = digest(replay["manifest"])
+    replay["freeze"]["peak_rss_mib"] += 10
+    assert_reproduced(replay, read_json(PUBLIC))
+
+
+@pytest.mark.parametrize("mode", MODES)
+@pytest.mark.parametrize(
+    "change", ["label", "all_math", "configuration", "matrix", "score"]
+)
+def test_replay_drift_rejected(mode, change):
+    replay = read_json(PUBLIC)
+    replay["freeze"]["predictions_sha256"] = digest(change)
+    details = replay["freeze"]["modes"][mode]
+    public = read_json(PUBLIC)
+    if change == "label":
+        original = ["math", "logical_deduction"]
+        changed = ["logical_deduction", "math"]
+        # No change to class frequencies or selected models.
+        public["freeze"]["modes"][mode]["labels_sha256"] = digest(original)
+        details["labels_sha256"] = digest(changed)
+    elif change == "all_math":
+        details.update(summarize([{"predicted_task_type_id": "math"}] * 284))
+    elif change == "configuration":
+        details["requests"]["TAQ-16"] = details["requests"].pop("TAQ-8")
+    elif change == "matrix":
+        replay["routers"][mode]["confusion"][0][:2] = [0, 142]
     else:
-        for mode in MODES:
-            counts = replay["routers"][mode]
-            assert (
-                counts["correct"] + counts["misclassified"] + counts["fallbacks"] == 284
-            )
+        replay["policies"][mode]["macro"] -= 0.01
+    with pytest.raises(AssertionError):
+        assert_reproduced(replay, public)

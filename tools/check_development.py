@@ -1,5 +1,7 @@
 """Optional CPU audit of both development runs against local model files."""
 
+import argparse
+
 from safetensors import safe_open
 from transformers import AutoTokenizer
 
@@ -12,7 +14,10 @@ from tools.check_inference import audit_outputs, audit_weights, require
 
 
 def main():
-    report, _, maps, _ = verify_runs()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--task-ranking", action="store_true", help="一併核對 G05.6")
+    args = parser.parse_args()
+    report, views, maps, _ = verify_runs()
     _, pilot, remaining = split()
     run = ROOT / "sweep"
     config = read_json(run / "settings.json")
@@ -20,7 +25,22 @@ def main():
         require(file_hash(MODEL / name) == expected, name)
     tokenizer = AutoTokenizer.from_pretrained(MODEL, local_files_only=True)
     require(digest(tokenizer.chat_template) == config["template_sha256"], "template")
-    for folder, qs in ((PILOT, pilot), (run, remaining)):
+    runs = [(PILOT, pilot, maps), (run, remaining, maps)]
+    if args.task_ranking:
+        from taqclaw.development import exclusive_run
+        from taqclaw.task_ranking import ROOT as task_root
+        from taqclaw.task_ranking import RUN, verify_math
+
+        with exclusive_run(task_root) as lock:
+            verified = verify_math(lock)
+            settings = read_json(RUN / "settings.json")
+            proofs = audit_weights(RUN, settings, settings["bit_maps"])
+            require(
+                proofs == verified["verification"]["evidence_sha256"], "Math weights"
+            )
+            runs.append((RUN, views["full"], settings["bit_maps"]))
+
+    for folder, qs, expected_maps in runs:
         prompts = {}
         for q in qs:
             ids = tokenizer.apply_chat_template(
@@ -40,7 +60,9 @@ def main():
             evidence,
             development=True,
         )
-        require(set(rows) == {(tag, q.id) for tag in maps for q in qs}, "coverage")
+        require(
+            set(rows) == {(tag, q.id) for tag in expected_maps for q in qs}, "coverage"
+        )
         print(len(rows), "records verified")
 
     # verify_runs has compared the complete tensor evidence across both runs.
@@ -58,4 +80,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BlockingIOError:
+        raise SystemExit("另一個程序正在生成或查驗紀錄，請等它完成後再執行。") from None

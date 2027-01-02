@@ -13,13 +13,13 @@ from .budget import (
     RANKINGS,
     load_records,
     name_for,
-    plans,
     read_json,
     roster,
 )
 from .budget_usage import attempts as read_attempts
 from .g04_scoring import QUESTION_HASH, QUESTIONS
 from .questions import TASKS
+from .ranking_plans import scoped_plans
 from .scoring import MARKER, Prediction, score
 from .verification import digest, file_hash, write_json
 
@@ -261,11 +261,10 @@ def replay(run, questions_path, ranking):
     budgets = [bits.count(8) for name, bits in maps.items() if name != "FP16"]
     if (
         config["simulation"] is not False
-        or config["scope"] != "shared"
         or config["ranking_seed"] != 20270103
         or config["ranking_sha256"] != RANKING_HASH
         or config["questions_sha256"] != file_hash(questions_path)
-        or maps != plans(ranking, budgets, "FP16" in maps)
+        or maps != scoped_plans(ranking, budgets, "FP16" in maps, config["scope"])
         or summary["run_sha256"] != digest(config)
         or summary["outputs_sha256"] != file_hash(run / "outputs.jsonl")
     ):
