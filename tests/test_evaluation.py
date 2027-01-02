@@ -7,7 +7,7 @@ from itertools import combinations
 import pytest
 
 from taqclaw import questions
-from taqclaw.comparison import compare
+from taqclaw.comparison import PairedBootstrap, compare
 from taqclaw.evaluation import evaluate, read_predictions
 from taqclaw.questions import (
     DATASETS,
@@ -159,6 +159,22 @@ def test_paired_bootstrap():
         compare(rows, left, score([a], []))
     with pytest.raises(ValueError, match="單一"):
         compare([a, b, replace(c, split="validation"), logic], left, right)
+
+
+@pytest.mark.parametrize("one_source", [False, True])
+def test_fractional_router_scores_keep_original_rounding(one_source):
+    rows = [item(i) for i in range(10)]
+    if one_source:
+        rows = [replace(q, source=rows[0].source) for q in rows]
+    scores = {
+        "random": {q.id: 0.1 for q in rows},
+        "zero": {q.id: 0 for q in rows},
+    }
+    result = PairedBootstrap(rows, scores).compare("random", "zero")["Math"]
+    # Match the archived Python 3.11 left-to-right sum within and across sources.
+    expected = 100 * 0.9999999999999999 / 10
+    assert result["delta_pp"] == result["lower95_pp"] == expected
+    assert result["ci95_pp"] == [expected, expected]
 
 
 def test_file_verification(tmp_path, monkeypatch):

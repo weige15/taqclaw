@@ -1,6 +1,8 @@
 """Paired percentile bootstrap. Sample whole sources within each task."""
 
 from collections import defaultdict
+from functools import reduce
+from operator import add
 from random import Random
 from statistics import quantiles
 
@@ -9,6 +11,12 @@ from .scoring import Results
 
 BOOTSTRAP_SEED = 20270102
 DRAWS = 10000
+
+
+def _ordered_sum(values):
+    # Python 3.12 changed float sum(). Preserve the original 3.11 draw order
+    # and rounding for fractional Random Router scores.
+    return reduce(add, values, 0)
 
 
 def _interval(point: float, samples: list[float]) -> dict:
@@ -49,13 +57,15 @@ class PairedBootstrap:
             draws = [indices] + [rng.choices(indices, k=n) for _ in range(DRAWS)]
 
             def totals(values, draws=draws):
-                return [sum(map(values.__getitem__, draw)) for draw in draws]
+                return [_ordered_sum(map(values.__getitem__, draw)) for draw in draws]
 
             sizes = totals(list(map(len, clusters)))
             counts = {}
             cache = {}
             for name, values in scores.items():
-                correct = tuple(sum(values[k] for k in keys) for keys in clusters)
+                correct = tuple(
+                    _ordered_sum(values[k] for k in keys) for keys in clusters
+                )
                 if correct not in cache:
                     cache[correct] = totals(correct)
                 counts[name] = cache[correct]
